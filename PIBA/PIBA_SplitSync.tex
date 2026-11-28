@@ -1,0 +1,142 @@
+% PIBA "SplitSync" -- copy of PIBATemplate.tex
+% PIBA Template -- Software Architecture Lab, WS 2026/27, University of Stuttgart
+%
+% Self-contained: compile with pdflatex (no additional files needed).
+% Rules: the whole PIBA must fit on ONE page. Do not change font size or margins.
+% Replace all text in \todo{...} and remove the hints before submitting.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlist{itemsep=0.1em, topsep=0.2em}
+
+% Placeholder marker; leave the definition, but remove all uses before submitting.
+\newcommand{\todo}[1]{\textcolor{gray}{[#1]}}
+
+% Part heading
+\newcommand{\pibapart}[1]{\vspace{0.4em}{\large\textbf{#1}}\par}
+
+% ---------------------------------------------------------------------------
+% Project information
+% ---------------------------------------------------------------------------
+\newcommand{\projecttitle}{SplitSync: Offline-First Expense Splitting}
+\newcommand{\teamname}{Team New York}
+\newcommand{\teammembers}{Alexander Muhulica, Yasin Tuezen, Rahul Bane, Malik Usman Arshad}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\textbf{\projecttitle}}\\[0.4em]
+  {\large PIBA -- Software Architecture Lab, WS 2026/27}\\[0.3em]
+  \teamname\ \textbullet\ \teammembers
+\end{center}
+
+% ---------------------------------------------------------------------------
+\pibapart{Problem}
+Flatmates and travel groups often log shared expenses with poor connectivity,
+such as on trains, abroad, or in the Mensa. Suppose Alice updates a €60 dinner
+to €80 while Bob is offline and changes the split to €40/€20. Last-write-wins
+silently drops one edit, while naive field merging can leave an €80 bill whose
+shares only add up to €60, and retries can book an expense twice. Apps like
+Splitwise, Tricount, and Settle Up lack explicit conflict handling and
+provisional balances, and sync engines like PowerSync, Replicache, and Automerge
+cannot enforce domain-specific financial rules on their own.
+
+% ---------------------------------------------------------------------------
+\pibapart{Idea}
+SplitSync is an offline-first expense tracker focused on where state lives,
+where validation rules run, and how sync uncertainty is shown to the user.
+
+{\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=1.8mm,
+    mod/.style={draw, rounded corners=1pt, fill=gray!10, align=center,
+                minimum width=1.7cm, minimum height=6.5mm, inner sep=1pt},
+    grp/.style={draw, rounded corners=3pt, inner sep=2pt},
+    ttl/.style={font=\scriptsize\bfseries, anchor=south west, inner sep=1pt},
+    arr/.style={-{Stealth[length=2.5pt]}}]
+  \node[mod] (ui) {UI with\\sync states};
+  \node[mod, right=of ui] (dc) {Domain core\\(shared)};
+  \node[mod, right=of dc] (lo) {Local DB\\+ outbox};
+  \node[mod, right=of lo] (sc) {Sync\\coordinator};
+  \node[mod, right=1.85cm of sc] (api) {Sync API\\(idempotent)};
+  \node[mod, right=of api] (pol) {Pluggable\\resolution};
+  \node[mod, right=of pol] (val) {Domain core\\(shared)};
+  \node[mod, right=of val] (st) {Versions +\\change log};
+  \node[grp, fit=(ui)(sc)] (cl) {};
+  \node[grp, fit=(api)(st)] (sv) {};
+  \node[ttl] at (cl.north west) {Client app (PWA), one replica per device};
+  \node[ttl] at (sv.north west) {Sync server (modular monolith)};
+  \foreach \a/\b in {ui/dc, dc/lo, lo/sc, api/pol, pol/val, val/st}
+    \draw[arr] (\a) -- (\b);
+  \draw[arr, dashed] ([yshift=2.5pt]sc.east) -- node[above]{ops + IDs}
+    ([yshift=2.5pt]api.west);
+  \draw[arr, dashed] ([yshift=-2.5pt]api.west) -- node[below]{changes}
+    ([yshift=-2.5pt]sc.east);
+\end{tikzpicture}\par}
+
+\textbf{(1)~Local-first, authoritative server:} Edits apply immediately on the
+device and stay pending until confirmed or flagged as a conflict (availability
+vs.\ consistency).
+\textbf{(2)~Reliable sync:} Each edit is saved with an outbox entry in one local
+transaction, and operation IDs make retries idempotent (reliability vs.\
+complexity).
+\textbf{(3)~Shared domain core:} Client and server run the same validation so
+shares sum to the total and balances derive from expenses (offline feedback vs.\
+version coupling).
+\textbf{(4)~Pluggable resolution:} The server switches between last-write-wins
+and preserving conflicts for manual resolution (simplicity vs.\ transparency and
+user effort).
+
+Main quality attributes are availability, integrity, transparency, and
+modifiability. Real payments, multi-currency support, and bank links are out of scope.
+
+% ---------------------------------------------------------------------------
+\pibapart{Benefits}
+\begin{itemize}
+  \item \textbf{Log expenses anywhere:} Users can add or edit expenses offline,
+  restart, and reconnect without losing data, and all clients converge once conflicts are resolved.
+  \item \textbf{No duplicate bookings on retry:} Retries never create duplicates, tested by simulating lost acknowledgements, duplicate deliveries, and interrupted syncs.
+  \item \textbf{Trustworthy balances:} Shares always match the bill total and
+  unconfirmed edits are marked provisional, evaluated via convergence time,
+  traffic, and manual edits.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\pibapart{Action}
+\begin{enumerate}
+  \item \textbf{Weeks 1 to 2:} Define requirements, quality scenarios, domain
+  rules, and initial ADRs.
+  \item \textbf{Weeks 3 to 5:} Build the walking skeleton with offline entry,
+  outbox, sync API, and two clients.
+  \item \textbf{Weeks 6 to 7:} Implement conflict detection and the manual
+  resolution UI (\textbf{core deliverable}).
+  \item \textbf{Weeks 8 to 9:} Add the last-write-wins baseline and fault
+  injection, with optional auto-merging.
+  \item \textbf{Weeks 10 to 12:} Evaluate policies and prepare the final
+  presentation (1 week buffer).
+\end{enumerate}
+\textbf{Stack:} TypeScript, React PWA, IndexedDB, Node.js, PostgreSQL, Docker,
+Toxiproxy (synthetic data).
+\textbf{Roles:} Client/storage, server/sync, domain/policies, and evaluation
+(shared reviews).
+
+% ---------------------------------------------------------------------------
+\vfill
+{\small\textbf{AI usage statement.} We used GPT-6.1/GPT-6.1 Sol
+(OpenCode) for initial brainstorming and scope feedback, and Claude Opus 5.5 for LaTeX formatting and phrasing. All content was reviewed and
+verified by the team.}
+
+\end{document}
