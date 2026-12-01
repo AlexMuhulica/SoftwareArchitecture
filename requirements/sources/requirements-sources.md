@@ -1,194 +1,47 @@
-# Requirements Sources
-# Task 3 – Identified Requirements Sources for SplitSync
+# Requirements Sources: SplitSync
 
-## 1. Purpose of this document
+This document identifies potential sources of requirements for **SplitSync: Offline-First Expense Splitting** beyond human stakeholders (`requirements/stakeholders/stakeholder-table.md`), covering existing systems, project and domain documentation, technical and quality standards, and regulatory or institutional policies.
 
-Requirements do not appear out of nowhere. They are elicited from existing systems, technical documentation, standards, and regulations that shape what a product must do and how well it must do it. This document lists the sources identified for **SplitSync**, explains what each source is, and describes what kind of requirements it contributes.
+Each source is assigned a unique identifier (`RS-01`–`RS-14`) for traceability across the domain model (Task 4), goal model (Task 5), functional and non-functional requirements (Tasks 7–8), verification and validation (Task 9), and traceability matrix (Task 10).
 
-SplitSync is understood here as an **offline-first, multi-user expense-splitting application**. Users record shared expenses, the system calculates balances, and data must stay usable without a network connection and synchronize reliably once connectivity returns. This product profile explains why the sources fall into several distinct groups.
+---
 
-## 2. Overview of sources
+## Requirements Sources Table
 
-| ID  | Source | Category |
-| --- | ------ | -------- |
-| R1  | Splitwise | Competitor / domain analysis |
-| R2  | Tricount | Competitor / domain analysis |
-| R3  | Settle Up | Competitor / domain analysis |
-| R4  | PowerSync | Offline-first and sync architecture |
-| R5  | Replicache | Offline-first and sync architecture |
-| R6  | Automerge | Offline-first and sync architecture |
-| R7  | IndexedDB (MDN) | Client-side technology |
-| R10 | PWA Documentation | Client-side technology |
-| R8  | PostgreSQL Documentation | Server-side technology |
-| R9  | Node.js and TypeScript Documentation | Server-side technology |
-| R13 | HTTP Semantics (RFC 9110) | Server-side technology / API design |
-| R11 | GDPR | Legal and security |
-| R12 | OWASP ASVS | Legal and security |
-| R14 | Docker Documentation | Infrastructure and testing |
-| R15 | Toxiproxy Documentation | Infrastructure and testing |
-| R16 | ISO/IEC 25010 | Quality framework |
+| ID | Category | Source | Description | Relevance to SplitSync | Related Stakeholders |
+|---|---|---|---|---|---|
+| **RS-01** | Existing Systems | **Commercial Expense-Splitting Apps** (Splitwise, Tricount, Settle Up) | Popular group expense trackers allowing flatmates and travel groups to create groups, log shared bills, define split rules (equal, exact amounts, shares), and inspect who owes whom. | Establishes baseline functional expectations for group expense workflows while highlighting the core gaps SplitSync addresses: silent last-write-wins overwrites, missing explicit conflict handling, and lack of clear provisional balance states when edits are unconfirmed offline. | `SH-04`, `SH-05`, `SH-06`, `SH-01` |
+| **RS-02** | Existing Systems | **Offline-First Sync Engines & Libraries** (PowerSync, Replicache, Automerge) | General-purpose local-first and CRDT synchronization frameworks (referenced in the PIBA) that replicate state across devices via optimistic local mutations, delta syncing, or automatic field-level merging. | Provides proven synchronization concepts (local replicas, optimistic UI, operation IDs, push/pull deltas) and clarifies why generic sync alone is insufficient: field-level or naive CRDT merging can violate domain invariants (e.g., an €80 total whose shares sum to €60), motivating SplitSync's shared domain core and explicit conflict policies. | `SH-01`, `SH-02`, `SH-03` |
+| **RS-03** | Project Documentation | **SplitSync PIBA & Repository README** (`PIBA/PIBA_SplitSync.pdf`, `README.md`) | Team New York's approved one-page project concept and overview specifying the motivating Alice/Bob conflict scenario, four architectural decisions, main quality attributes, planned tech stack, milestones, and explicit scope exclusions. | Primary authoritative source for project scope, core architectural principles (local-first with authoritative server, transactional outbox + idempotency, shared domain core, pluggable resolution policies), target quality attributes (availability, integrity, transparency, modifiability), evaluation metrics, and out-of-scope boundaries. | `SH-01`, `SH-02`, `SH-03` |
+| **RS-04** | Project / Course Documentation | **Software Architecture Lab Exercise Sheets 1 & 2** (WS 2026/27, University of Stuttgart) | Official course specifications defining project grading (40%), deliverable formats, mandatory folder layout, deadlines (11.12.2026 for Requirements Specification), validation expectations, and AI-assisted architecture guidelines (citing Schmid et al., 2025). | Imposes methodological and deliverable requirements: adherence to IEEE Std. 830-1998 or Volere, ISO/IEC 25010 quality alignment, end-to-end traceability, explicit separation of validated facts from assumptions, editable diagram sources alongside PDFs, and documented AI usage. | `SH-03`, `SH-01`, `SH-02` |
+| **RS-05** | Domain & Architectural Documentation | **Offline-First & Distributed Systems Patterns** (Local-First Software, Transactional Outbox, Idempotency, Optimistic Concurrency Control) | Established architectural literature (e.g., Kleppmann et al. on local-first software; microservices/distributed-sync patterns for transactional outboxes, idempotent consumers, and version-based conflict detection). | Directly informs reliability, consistency, and sync-protocol requirements: atomically persisting local state edits alongside outbox entries, deduplicating retried operations via unique operation IDs, detecting concurrent edits via base versions, and ensuring eventual convergence across all clients once conflicts are resolved. | `SH-01`, `SH-02`, `SH-03` |
+| **RS-06** | Domain Conventions | **Monetary Arithmetic & Expense-Splitting Accounting Rules** (Integer Minor-Unit Representation & Zero-Sum Balances) | Standard financial software domain practices for representing currency amounts as exact integer minor units (e.g., Euro cents) rather than binary floating-point numbers, and enforcing exact split and conservation invariants. | Drives strict domain integrity rules in the shared domain core: exact representation of EUR amounts in cents (no floating-point drift), invariant that expense shares always sum strictly to the bill total (including deterministic cent-remainder handling for uneven splits), and invariant that derived member balances sum to zero across a group. | `SH-01`, `SH-04`, `SH-05` |
+| **RS-07** | Quality Standard | **ISO/IEC 25010: Systems and Software Quality Models** | International standard categorizing software product quality characteristics (Functional Suitability, Reliability, Performance Efficiency, Usability, Security, Compatibility, Maintainability, Portability) and their sub-characteristics. | Mandatory framework for deriving and structuring Non-Functional Requirements (Task 8), anchoring SplitSync's key quality goals: *Availability* and *Fault Tolerance* (Reliability), *Functional Correctness* (Integrity), *User Interface Transparency* (Usability), and *Modifiability* (Maintainability — pluggable conflict policies). | `SH-03`, `SH-01`, `SH-02` |
+| **RS-08** | RE Standard | **IEEE Std. 830-1998: Recommended Practice for Software Requirements Specifications** | Standard defining the structure and quality properties of an SRS (correct, unambiguous, complete, consistent, ranked, verifiable, modifiable, traceable). | Governs how functional requirements (Task 7), non-functional requirements (Task 8), and the consolidated `requirements-specification.pdf` (Task 11) are structured, uniquely identified, phrased unambiguously, and checked during verification (Task 9). | `SH-03`, `SH-01` |
+| **RS-09** | Technical Standards | **W3C Web & PWA Specifications** (IndexedDB API 3.0, Service Workers, Web App Manifest) | Web platform standards defining transactional client-side browser storage (`IndexedDB`), offline caching and network interception (`Service Workers`), and installable web app metadata (`Web App Manifest`). | Defines technical capabilities and constraints for the React PWA: atomic local transactions combining expense updates with outbox entries in IndexedDB, offline cold-start persistence across app restarts, and awareness of browser storage quotas/eviction policies. | `SH-01`, `SH-04`, `SH-06` |
+| **RS-10** | Technical Standards | **HTTP Semantics & Idempotent API Practices** (IETF RFC 9110, Idempotency-Key Conventions) | Core web transport specification defining HTTP methods, status codes, conditional updates, and idempotent retry handling over unreliable networks. | Shapes the Sync API contract between client sync coordinator and sync server: safe retrying of operation batches using client-generated operation IDs, clear separation of acknowledged edits vs. conflict responses, and predictable HTTP traffic suitable for proxy-based fault injection and traffic measurement. | `SH-01`, `SH-02`, `SH-08` |
+| **RS-11** | Platform Documentation | **PostgreSQL ACID, Constraints & Concurrency Control Documentation** | Official documentation for PostgreSQL covering transactional atomicity, isolation levels, unique indexes, and versioned/append-only change-log storage. | Underpins server-side integrity and durability requirements: atomic server-side deduplication of operation IDs via unique constraints, monotonically ordered version/change logs for client delta synchronization, and crash-safe persistence of authoritative group state and open conflicts. | `SH-01`, `SH-08` |
+| **RS-12** | Evaluation Tooling Documentation | **Toxiproxy & Containerized Fault-Injection Documentation** (Shopify Toxiproxy, Docker Compose) | Documentation for Toxiproxy (a programmable TCP proxy for simulating network faults such as dropped packets, timeouts, latency, and mid-stream resets) and Docker Compose orchestration. | Defines verifiable fault scenarios and testability requirements: simulating lost acknowledgements, duplicate deliveries, and interrupted syncs reproducibly in Docker, and motivating observability hooks to measure convergence time, network traffic, duplicate counts, and manual resolution steps. | `SH-02`, `SH-01`, `SH-08` |
+| **RS-13** | Regulation | **EU General Data Protection Regulation (GDPR / DSGVO)** | European data-protection legislation governing personal data processing principles, including data minimization (Art. 5(1)(c)), purpose limitation, accuracy, storage limitation, and user transparency. | Constrains data collection and storage across both client (IndexedDB) and server (PostgreSQL): store only minimal identifiers needed to attribute expenses and splits (no banking/payment data), avoid real personal datasets during evaluation (synthetic data only), and maintain clear data accountability. | `SH-07`, `SH-04`, `SH-05`, `SH-02` |
+| **RS-14** | Institutional Policy | **University of Stuttgart AI & Data-Protection Guidelines** (*KI im Studium nutzen*, Sheet 1 Rules) | Institutional rules on responsible AI use in academic projects: human ownership of all outputs, strict prohibition on sending personal/confidential/copyrighted data to external AI providers (OpenRouter), mandatory transparency statements, and budget-conscious model selection. | Enforces strict process and privacy constraints during RE and development: prohibits uploading real user/interview personal data to OpenRouter, mandates human review and verification of all AI-assisted artifacts (Task 9), and requires transparent documentation in `ai-usage/ai-usage-statement.md`. | `SH-03`, `SH-07`, `SH-01`, `SH-02` |
 
-## 3. Detailed explanation
+---
 
-### 3.1 Competitor and domain analysis (R1–R3)
+## Summary by Source Type & Downstream Usage
 
-These are existing products solving the same problem. Analyzing them reveals the **functional baseline** that users already expect, and shows where SplitSync can differentiate itself (primarily through robust offline behavior).
+| Source Category | Source IDs | Primary Contribution to Subsequent RE Tasks |
+|---|---|---|
+| **Existing Systems** | `RS-01`, `RS-02` | Domain concepts (`Task 4`), differentiating goals (`Task 5`), and core offline/conflict use cases (`Task 6`). |
+| **Project & Domain Documentation** | `RS-03`, `RS-04`, `RS-05`, `RS-06` | System boundary, financial invariants (`Task 4`), reliability/sync functional requirements (`Task 7`), and validation criteria (`Task 9`). |
+| **Standards & Technical Specs** | `RS-07`, `RS-08`, `RS-09`, `RS-10`, `RS-11`, `RS-12` | SRS structure (`Task 7`, `Task 11`), ISO/IEC 25010 non-functional requirements (`Task 8`), and fault-injection verification methods (`Task 8`, `Task 9`). |
+| **Regulations & Policies** | `RS-13`, `RS-14` | Privacy, data-minimization, synthetic-data, and AI-governance constraints (`Task 8`, `Task 9`, `ai-usage-statement.md`). |
 
-**R1 – Splitwise**
-- *What it is:* A widely used application for managing and splitting shared expenses.
-- *Contribution:* The core functional feature set: creating expenses, splitting them (equally, by share, by amount), managing groups, and calculating who owes whom.
-- *Example derived requirements:*
-  - The user shall be able to create an expense with payer, amount, and participants.
-  - The system shall calculate the net balance of each group member.
+---
 
-**R2 – Tricount**
-- *What it is:* An expense-sharing application oriented toward groups and trips.
-- *Contribution:* Requirements around group-level tracking, a visible expense history, and per-person contribution overviews.
-- *Example derived requirements:*
-  - The system shall display a chronological expense history for each group.
-  - The system shall show each participant's total contribution and share.
+## Explicitly Excluded Sources
 
-**R3 – Settle Up**
-- *What it is:* An application for tracking shared expenses and computing debts between participants.
-- *Contribution:* Examples of distribution models, balance calculation, and settlement workflows (how debts are paid off).
-- *Example derived requirements:*
-  - The system shall support recording a settlement payment between two participants.
-  - The system shall be able to propose a reduced set of transactions to settle all debts.
+In alignment with the scope defined in `PIBA/PIBA_SplitSync.pdf` (`RS-03`), the following external standards and regulations are intentionally **out of scope**:
 
-### 3.2 Offline-first and synchronization architecture (R4–R6)
-
-SplitSync's defining quality is that it works offline and converges correctly afterwards. These sources are **architectural references** for how to achieve this. They are not copied directly, but they inform design requirements and trade-offs.
-
-**R4 – PowerSync**
-- *What it is:* An offline-first database synchronization solution.
-- *Contribution:* A reference model for keeping a local database on the client and syncing it with a backend.
-- *Example derived requirements:*
-  - All expense data needed for normal use shall be available from local storage without network access.
-  - Local changes shall be queued and uploaded when connectivity is restored.
-
-**R5 – Replicache**
-- *What it is:* A client-side synchronization framework built on local mutations that are reconciled by the server.
-- *Contribution:* Concepts such as mutation logs, retries, idempotent operations, and consistency management.
-- *Example derived requirements:*
-  - Each client change shall be recorded as a uniquely identified mutation.
-  - Repeated delivery of the same mutation shall not cause duplicate effects (idempotency).
-  - Failed synchronization attempts shall be retried automatically.
-
-**R6 – Automerge**
-- *What it is:* A CRDT (Conflict-free Replicated Data Type) framework for merging concurrent modifications.
-- *Contribution:* Insight into how simultaneous edits by different users can be merged without data loss, and which conflict-resolution strategies exist.
-- *Example derived requirements:*
-  - The system shall define a deterministic conflict-resolution policy for concurrent edits to the same expense.
-  - Concurrent edits by different users shall not silently overwrite each other.
-
-### 3.3 Client-side technologies (R7, R10)
-
-**R7 – IndexedDB (MDN Documentation)**
-- *What it is:* The browser's built-in persistent, transactional storage API.
-- *Contribution:* Defines what is feasible for local storage: capacity, asynchronous access, transactions, and versioned schemas.
-- *Example derived requirements:*
-  - Expenses, groups, and pending mutations shall be persisted locally in IndexedDB.
-  - Local schema changes shall be handled through versioned migrations.
-
-**R10 – Progressive Web App (PWA) Documentation**
-- *What it is:* Documentation of service workers, caching, and installable web app capabilities.
-- *Contribution:* Establishes how the application shell and assets remain available offline.
-- *Example derived requirements:*
-  - The application shall load and be usable without a network connection after the first visit.
-  - The application shall be installable on supported devices.
-
-### 3.4 Server-side technologies and API design (R8, R9, R13)
-
-**R8 – PostgreSQL Documentation**
-- *What it is:* Documentation on transactions, constraints, and concurrency control in the chosen relational database.
-- *Contribution:* Basis for data integrity and reliable persistence on the server.
-- *Example derived requirements:*
-  - Applying a batch of synchronized changes shall be atomic (all or nothing).
-  - Database constraints shall enforce valid data (e.g., non-null payer, referential integrity).
-  - Concurrent writes shall be handled safely using appropriate isolation levels or locking.
-
-**R9 – Node.js and TypeScript Documentation**
-- *What it is:* Documentation for the selected backend runtime and language.
-- *Contribution:* Implementation guidance for type safety, asynchronous server processing, and maintainability.
-- *Example derived requirements:*
-  - The backend shall be implemented in TypeScript with strict type checking.
-  - Shared data types between client and server should be defined once to avoid inconsistencies.
-
-**R13 – HTTP Semantics (RFC 9110)**
-- *What it is:* The standard defining HTTP methods, status codes, idempotency, and caching semantics.
-- *Contribution:* A foundation for designing the synchronization API so that requests behave predictably under retries and failures.
-- *Example derived requirements:*
-  - Synchronization endpoints shall use appropriate HTTP methods and status codes.
-  - Operations that may be retried shall be idempotent or protected by idempotency keys.
-
-### 3.5 Legal, privacy, and security (R11, R12)
-
-**R11 – GDPR**
-- *What it is:* The European regulation on personal data processing and protection.
-- *Contribution:* Mandatory legal requirements, particularly relevant because expense data identifies people and their financial relationships.
-- *Example derived requirements:*
-  - Only data necessary for the service shall be collected (data minimization).
-  - Users shall be able to export and delete their personal data.
-  - The system shall provide transparent information about how data is processed.
-
-**R12 – OWASP ASVS**
-- *What it is:* The OWASP Application Security Verification Standard, a catalogue of verifiable security requirements.
-- *Contribution:* A structured source for security requirements that can later be tested.
-- *Example derived requirements:*
-  - Users shall be authenticated before accessing any group data.
-  - The system shall verify that a user is a member of a group before reading or modifying its expenses.
-  - All input received from clients, including synchronized mutations, shall be validated on the server.
-
-### 3.6 Infrastructure and testing (R14, R15)
-
-**R14 – Docker Documentation**
-- *What it is:* Documentation on containerization and deployment.
-- *Contribution:* Supports reproducible development, test, and deployment environments.
-- *Example derived requirements:*
-  - The backend, database, and supporting services shall be runnable via containers with a single documented command.
-  - Test environments shall be reproducible across machines.
-
-**R15 – Toxiproxy Documentation**
-- *What it is:* A tool that simulates network problems such as latency, dropped connections, and timeouts.
-- *Contribution:* Enables verification of the offline and synchronization requirements under realistic failure conditions.
-- *Example derived requirements:*
-  - The synchronization mechanism shall be tested under interrupted connections, high latency, and lost acknowledgements.
-  - After any simulated failure, client and server data shall converge to the same state without duplicates or loss.
-
-### 3.7 Quality framework (R16)
-
-**R16 – ISO/IEC 25010**
-- *What it is:* The international standard defining software product quality characteristics.
-- *Contribution:* A common vocabulary for organizing and evaluating non-functional requirements.
-- *Example mapping:*
-
-| Quality characteristic | Relevance to SplitSync |
-| ---------------------- | ---------------------- |
-| Functional suitability | Correct expense splitting and balance calculation |
-| Reliability | Data is not lost or duplicated during sync or failures |
-| Security | Authentication, authorization, privacy compliance |
-| Usability | Clear workflows, usable offline and online |
-| Maintainability | Typed codebase, containerized setup, testability |
-| Performance efficiency | Responsive local operations, efficient sync |
-
-## 4. How the sources relate to each other
-
-| Requirement area | Primary sources |
-| ---------------- | --------------- |
-| Functional (expenses, groups, balances, settlements) | R1, R2, R3 |
-| Offline availability | R4, R7, R10 |
-| Synchronization and consistency | R4, R5, R6, R13, R15 |
-| Data integrity and persistence | R8, R7 |
-| Security and privacy | R11, R12 |
-| Implementation and maintainability | R9, R14, R16 |
-| Verification and testing | R15, R14, R16 |
-
-## 5. Summary
-
-The sources fall into three layers:
-
-1. **What the product does:** competing applications (R1–R3) provide the functional baseline.
-2. **How it works reliably offline:** synchronization frameworks and browser/server technologies (R4–R10, R13) provide architectural and technical requirements.
-3. **What constraints and quality criteria apply:** regulation, security standards, infrastructure, and quality models (R11, R12, R14–R16) provide legal, non-functional, and verification requirements.
-
-Together, they cover functional requirements, technical constraints, legal obligations, and testable quality criteria, which gives a solid foundation for the requirements specification of SplitSync.
+- **Payment & Banking Regulations / Standards (e.g., EU PSD2, PCI-DSS, SEPA / Open Banking APIs):** Excluded because SplitSync does not execute real monetary transfers or connect to bank accounts.
+- **Currency Exchange Standards & FX Feeds (e.g., ISO 4217 multi-currency conversion rates):** Excluded because multi-currency support is out of scope; SplitSync operates in a single currency (EUR).
+- **Native Mobile Store Guidelines (Apple App Store Review Guidelines, Google Play Policies):** Excluded because SplitSync is delivered as a browser-installable React PWA rather than a native store-distributed app.
