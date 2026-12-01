@@ -1,0 +1,186 @@
+% Stakeholder Importance-Influence Matrix -- SplitSync
+% Software Architecture Lab, WS 2026/27, University of Stuttgart
+% Editable TikZ source for stakeholder-matrix.pdf
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% Color palette (clean, colorblind-friendly, print-safe)
+\definecolor{qEngageFill}{HTML}{EAF2FB}   % Top-right: Actively Engage
+\definecolor{qSatisfyFill}{HTML}{FEF5E7}  % Top-left: Keep Satisfied
+\definecolor{qInformFill}{HTML}{EDF7ED}   % Bottom-right: Keep Informed
+\definecolor{qMonitorFill}{HTML}{F4F6F7}  % Bottom-left: Monitor
+
+\definecolor{cTeam}{HTML}{1D5FA7}
+\definecolor{cAcademic}{HTML}{6C3483}
+\definecolor{cEndUser}{HTML}{1B7A43}
+\definecolor{cGovernance}{HTML}{B96A00}
+\definecolor{cInfraPlat}{HTML}{566573}
+\definecolor{gridGray}{HTML}{D5D8DC}
+\definecolor{axisDark}{HTML}{2C3E50}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\textbf{SplitSync — Stakeholder Importance--Influence Matrix}}\\[0.35em]
+  {\normalsize Software Architecture Lab (WS 2026/27) \textbullet\ Team New York \textbullet\ Task 2 Deliverable}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{center}
+\begin{tikzpicture}[x=2.65cm, y=2.55cm]
+  % Coordinate system: Importance x in [0.5, 5.5], Influence y in [0.5, 5.5]
+  % Quadrant divider at x = 3.0, y = 3.0
+
+  % Quadrant background shading
+  \fill[qSatisfyFill] (0.5, 3.0) rectangle (3.0, 5.5); % Top-left: Keep Satisfied
+  \fill[qEngageFill]  (3.0, 3.0) rectangle (5.5, 5.5); % Top-right: Actively Engage
+  \fill[qMonitorFill] (0.5, 0.5) rectangle (3.0, 3.0); % Bottom-left: Monitor
+  \fill[qInformFill]  (3.0, 0.5) rectangle (5.5, 3.0); % Bottom-right: Keep Informed
+
+  % Subtle grid lines at integer values 1..5
+  \foreach \v in {1,2,3,4,5} {
+    \draw[gridGray, thin] (\v, 0.5) -- (\v, 5.5);
+    \draw[gridGray, thin] (0.5, \v) -- (5.5, \v);
+  }
+
+  % Outer frame
+  \draw[axisDark, thick] (0.5, 0.5) rectangle (5.5, 5.5);
+
+  % Quadrant dividing lines
+  \draw[axisDark, dashed, thick] (3.0, 0.5) -- (3.0, 5.5);
+  \draw[axisDark, dashed, thick] (0.5, 3.0) -- (5.5, 3.0);
+
+  % Quadrant titles
+  \node[anchor=north west, align=left, font=\footnotesize\bfseries, text=cGovernance!90!black]
+    at (0.58, 5.42) {Keep Satisfied (P2)\\[-0.15em]\scriptsize\normalfont Low--Med.\ Importance, High Influence};
+
+  \node[anchor=north west, align=left, font=\footnotesize\bfseries, text=cTeam!90!black]
+    at (3.08, 5.42) {Actively Engage (P1)\\[-0.15em]\scriptsize\normalfont High Importance, High Influence};
+
+  \node[anchor=south west, align=left, font=\footnotesize\bfseries, text=cInfraPlat!90!black]
+    at (0.58, 0.58) {Monitor (P4)\\[-0.15em]\scriptsize\normalfont Low--Med.\ Importance, Low--Med.\ Influence};
+
+  \node[anchor=south west, align=left, font=\footnotesize\bfseries, text=cEndUser!90!black]
+    at (3.08, 0.58) {Keep Informed (P3)\\[-0.15em]\scriptsize\normalfont High Importance, Low--Med.\ Influence};
+
+  % Axis ticks & labels
+  \foreach \v/\lbl in {1/1, 2/2, 3/3, 4/4, 5/5} {
+    \draw[axisDark, thick] (\v, 0.5) -- (\v, 0.43);
+    \node[anchor=north, font=\footnotesize, text=axisDark] at (\v, 0.41) {\lbl};
+    \draw[axisDark, thick] (0.5, \v) -- (0.43, \v);
+    \node[anchor=east, font=\footnotesize, text=axisDark] at (0.41, \v) {\lbl};
+  }
+
+  % Axis titles matching brainstormed orientation (X = Importance, Y = Influence)
+  \node[font=\small\bfseries, text=axisDark] at (3.0, 0.14) {Importance (1 = Low, 5 = High)};
+  \node[font=\small\bfseries, text=axisDark, rotate=90] at (0.10, 3.0) {Influence (1 = Low, 5 = High)};
+
+  % Style for stakeholder markers and callout labels
+  \tikzset{
+    shdot/.style={circle, fill=#1, draw=white, line width=0.9pt, inner sep=2.7pt},
+    shlbl/.style={font=\scriptsize, align=left, inner sep=2pt, fill=white, fill opacity=0.86, text opacity=1, rounded corners=1.5pt},
+    leader/.style={draw=axisDark!55, thin}
+  }
+
+  % --- Top-Right: Actively Engage ---
+  \node[shdot=cTeam] (sh1) at (4.9, 4.3) {};
+  \node[shlbl, anchor=east] (l1) at (4.72, 4.36) {\textbf{SH-01} Dev Team};
+  \draw[leader] (sh1) -- (l1.east);
+
+  \node[shdot=cTeam] (sh2) at (4.4, 3.8) {};
+  \node[shlbl, anchor=east] (l2) at (4.22, 3.80) {\textbf{SH-02} Evaluation \&\\QA Engineer};
+  \draw[leader] (sh2) -- (l2.east);
+
+  % --- Top-Left: Keep Satisfied ---
+  \node[shdot=cAcademic] (sh3) at (2.2, 3.5) {};
+  \node[shlbl, anchor=east] (l3) at (2.02, 3.55) {\textbf{SH-03} Course\\Supervisors};
+  \draw[leader] (sh3) -- (l3.east);
+
+  % --- Bottom-Right: Keep Informed ---
+  \node[shdot=cEndUser] (sh4) at (3.9, 2.5) {};
+  \node[shlbl, anchor=west] (l4) at (4.06, 2.56) {\textbf{SH-04} End User ---\\Group Member};
+  \draw[leader] (sh4) -- (l4.west);
+
+  \node[shdot=cEndUser] (sh5) at (3.9, 2.1) {};
+  \node[shlbl, anchor=west] (l5) at (4.06, 2.02) {\textbf{SH-05} End User ---\\Group Organizer};
+  \draw[leader] (sh5) -- (l5.west);
+
+  % --- Boundary (Monitor / Keep Informed) ---
+  \node[shdot=cEndUser] (sh6) at (3.0, 2.3) {};
+  \node[shlbl, anchor=south, align=center] (l6) at (3.0, 2.50) {\textbf{SH-06} Casual User};
+  \draw[leader] (sh6) -- (l6.south);
+
+  % --- Bottom-Left: Monitor ---
+  \node[shdot=cGovernance] (sh7) at (1.2, 2.6) {};
+  \node[shlbl, anchor=west] (l7) at (1.36, 2.62) {\textbf{SH-07} Data Protection\\Authorities};
+  \draw[leader] (sh7) -- (l7.west);
+
+  \node[shdot=cInfraPlat] (sh8) at (1.3, 1.4) {};
+  \node[shlbl, anchor=west] (l8) at (1.46, 1.42) {\textbf{SH-08} Infrastructure\\Providers};
+  \draw[leader] (sh8) -- (l8.west);
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3em}
+
+% Category legend
+\begin{center}
+\footnotesize
+\begin{tikzpicture}[baseline=-0.5ex]
+  \node[circle, fill=cTeam, inner sep=2.4pt] at (0,0) {};
+\end{tikzpicture}\ Project Team\hspace{1.0em}
+\begin{tikzpicture}[baseline=-0.5ex]
+  \node[circle, fill=cAcademic, inner sep=2.4pt] at (0,0) {};
+\end{tikzpicture}\ Academic Governance\hspace{1.0em}
+\begin{tikzpicture}[baseline=-0.5ex]
+  \node[circle, fill=cEndUser, inner sep=2.4pt] at (0,0) {};
+\end{tikzpicture}\ End Users\hspace{1.0em}
+\begin{tikzpicture}[baseline=-0.5ex]
+  \node[circle, fill=cGovernance, inner sep=2.4pt] at (0,0) {};
+\end{tikzpicture}\ Regulatory / Compliance\hspace{1.0em}
+\begin{tikzpicture}[baseline=-0.5ex]
+  \node[circle, fill=cInfraPlat, inner sep=2.4pt] at (0,0) {};
+\end{tikzpicture}\ Operations / Hosting
+\end{center}
+
+\vspace{0.55em}
+
+% Compact reference table matching stakeholder-table.md
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}llcc>{\raggedright\arraybackslash}p{6.8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Stakeholder} & \textbf{Imp.} & \textbf{Inf.} & \textbf{Quadrant \& Engagement Focus} \\
+\midrule
+SH-01 & Dev Team & 4.9 & 4.3 & \textbf{Actively Engage (P1)} — Own architecture, shared domain core, outbox sync, and conflict policies \\
+SH-02 & Evaluation \& QA Engineer & 4.4 & 3.8 & \textbf{Actively Engage (P1)} — Run Toxiproxy fault injection, convergence tests, and policy benchmarks \\
+\midrule
+SH-03 & Course Supervisors & 2.2 & 3.5 & \textbf{Keep Satisfied (P2)} — Meet IEEE 830 / ISO 25010 rigor, AI disclosure rules, and milestones \\
+\midrule
+SH-04 & End User — Group Member & 3.9 & 2.5 & \textbf{Keep Informed (P3)} — Validate offline UX, provisional states, and low conflict friction \\
+SH-05 & End User — Group Organizer & 3.9 & 2.1 & \textbf{Keep Informed (P3)} — Validate conflict diffs, change history, and reliable convergence \\
+SH-06 & Casual User & 3.0 & 2.3 & \textbf{Boundary (P3/P4)} — Ensure easy onboarding and safe reconnects after long offline gaps \\
+\midrule
+SH-07 & Data Protection Authorities & 1.2 & 2.6 & \textbf{Monitor (P4)} — Enforce data minimization, synthetic test data, and no PII in AI tools \\
+SH-08 & Infrastructure Providers & 1.3 & 1.4 & \textbf{Monitor (P4)} — Maintain reproducible Docker deployment, PostgreSQL durability, and bounded load \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
