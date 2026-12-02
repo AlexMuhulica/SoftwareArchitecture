@@ -1,1 +1,69 @@
-# Stakeholder Table
+# Stakeholder Analysis — SplitSync
+
+This document identifies, describes, and prioritizes the relevant stakeholders for **SplitSync: Offline-First Expense Splitting**, outlines their primary concerns, and analyzes potential conflicts between them. It corresponds directly to the importance–influence matrix in [`stakeholder-matrix.pdf`](stakeholder-matrix.pdf) (editable source: [`stakeholder-matrix.tex`](stakeholder-matrix.tex)).
+
+## Evaluation Criteria
+
+Each stakeholder is rated on two dimensions from **1 (Low)** to **5 (High)**:
+
+- **Importance (Horizontal Axis):** How strongly the stakeholder's needs and involvement are tied to SplitSync's core value proposition and day-to-day operation.
+- **Influence (Vertical Axis):** How much direct power or authority the stakeholder holds to shape requirements, architectural decisions, constraints, or project acceptance.
+
+> **Project context note:** Per Exercise Sheet 2 (Task 1), there is no simulated external customer in this lab project; Team New York owns the requirements. As a result, the **Dev Team** and **Evaluation & QA Engineer** hold the highest direct influence alongside **Course Supervisors**, whereas end users (`SH-04`, `SH-05`, `SH-06`) have lower direct influence over project decisions and must be actively represented and validated in Task 9.
+
+---
+
+## Stakeholder Table
+
+| ID | Stakeholder | Category | Description | Imp. | Inf. | Quadrant & Priority | Main Concerns | Potential Conflicts |
+|---|---|---|---|---:|---:|---|---|---|
+| **SH-01** | **Dev Team** | Project Team | Team New York developers responsible for designing and implementing the React PWA (IndexedDB + transactional outbox), the Node.js/PostgreSQL sync server, the shared TypeScript domain core, and pluggable conflict-resolution policies. | 4.9 | 4.3 | **Actively Engage** (P1 — High Imp., High Inf.) | • Deliver a clean, maintainable offline-first architecture within the 12-week schedule.<br>• Keep client and server domain validation consistent via the shared domain core without unmanageable version coupling.<br>• Guarantee idempotent sync (operation IDs, outbox) and clean separation of pluggable conflict-resolution policies. | `SH-04`/`SH-05` (rich UX & conflict diff polish vs. schedule/complexity), `SH-02` (extra instrumentation & fault-injection hooks vs. lean codebase), `SH-03` (extensive RE documentation overhead vs. implementation time). |
+| **SH-02** | **Evaluation & QA Engineer** | Project Team | Team role responsible for verifying reliability and convergence through Toxiproxy network fault injection (lost ACKs, duplicate deliveries, interrupted syncs), synthetic test data generation, and quantitative comparison of conflict-resolution policies. | 4.4 | 3.8 | **Actively Engage** (P1 — High Imp., High Inf.) | • Reproducible, deterministic fault-injection scenarios in Docker.<br>• Clear observability and metrics (convergence time, network traffic, duplicate count, manual resolution effort).<br>• Fair, scriptable switching between last-write-wins (LWW) baseline and conflict-preserving policies. | `SH-01` (instrumentation, telemetry, and multi-policy testing hooks vs. implementation simplicity), `SH-07` (realistic workload data vs. strict prohibition on using real personal data), `SH-08` (extra evaluation containers/load vs. minimal runtime footprint). |
+| **SH-03** | **Course Supervisors** | Academic Governance | Instructors and teaching assistants of the Software Architecture Lab (WS 2026/27, University of Stuttgart) who define deliverable standards, give exercise feedback, and assess the project (40% of the final grade). | 2.2 | 3.5 | **Keep Satisfied** (P2 — Low–Med. Imp., High Inf.) | • Architectural depth: focus on components, interactions, ISO/IEC 25010 quality attributes, and justified trade-offs rather than raw feature volume.<br>• Methodological rigor: IEEE Std. 830-1998 / Volere compliance, traceability, verifiable requirements, and honest validation.<br>• Responsible, transparent AI use (documented per deliverable, no personal data sent to OpenRouter) and timely milestone delivery. | `SH-01` (formal RE documentation & evaluation rigor vs. coding bandwidth), `SH-04`/`SH-05` (architectural/experimental focus vs. consumer-app polish and out-of-scope features). |
+| **SH-04** | **End User — Group Member** | End User | Regular participants in shared flats, travel groups, or student circles (e.g., Mensa lunches, WG groceries, trips) who frequently log, edit, and review shared expenses—often with poor or absent connectivity. | 3.9 | 2.5 | **Keep Informed** (P3 — High Imp., Low–Med. Inf.) | • Add and edit expenses offline, restart the app, and reconnect without losing data (availability).<br>• Accurate, trustworthy balances where shares always equal the total and retries never create duplicates (integrity).<br>• Clear visibility into provisional vs. confirmed vs. conflicted entries without confusing technical jargon (transparency).<br>• Minimal manual effort when resolving conflicts. | `SH-01` (instant offline UX and low friction vs. authoritative consistency & strict invariant enforcement), `SH-05` (minimal conflict effort vs. detailed manual review and auditability). |
+| **SH-05** | **End User — Group Organizer** | End User | Group member (e.g., trip lead or WG treasurer) who creates the expense group, manages membership, reviews unsettled balances, and typically resolves conflicting concurrent edits before the group settles up externally. | 3.9 | 2.1 | **Keep Informed** (P3 — High Imp., Low–Med. Inf.) | • Reliable conflict detection with a clear side-by-side comparison and change history to resolve concurrent edits fairly.<br>• High confidence that all devices have converged to the same balances before settling up.<br>• Simple group setup and member management. | `SH-04`/`SH-06` (strict manual conflict resolution & edit history vs. quick, effortless usage), `SH-01` (rich conflict-resolution and history UI vs. 12-week scope), `SH-07` (auditability of who edited what vs. data minimization). |
+| **SH-06** | **Casual User** | End User | Occasional or infrequent participant (e.g., someone joining a single weekend trip or one-off group dinner) who rarely opens the app, may stay offline for long periods, and expects zero onboarding friction. | 3.0 | 2.3 | **Monitor / Keep Informed Boundary** (P3/P4 — Med. Imp., Low–Med. Inf.) | • Fast, low-barrier onboarding and simple UI without needing to understand sync mechanics.<br>• Safe handling of stale local replicas when reconnecting after days or weeks offline.<br>• Clear indication of whether displayed balances are final or still pending sync. | `SH-01` (handling long-offline stale clients and delayed sync edge cases vs. implementation simplicity), `SH-05` (zero-effort UX vs. expecting users to inspect and resolve conflicts). |
+| **SH-07** | **Data Protection Authorities** | Regulatory / Compliance | External privacy regulators and compliance frameworks (e.g., EU GDPR supervisory authorities) governing the collection, storage, and processing of personal and shared financial records. | 1.2 | 2.6 | **Monitor** (P4 — Low Imp., Low–Med. Inf.) | • Data minimization: store only information strictly needed for splitting expenses (no bank accounts or payment credentials).<br>• Transparency and user control over data persisted both locally (IndexedDB) and on the server (PostgreSQL).<br>• Strict separation between real user data and evaluation/AI tooling (use synthetic test data; never leak personal data). | `SH-05` (detailed edit attribution/history vs. data minimization), `SH-02` (realistic evaluation datasets vs. strict synthetic-only data usage). |
+| **SH-08** | **Infrastructure Providers** | Operations / Hosting | Hosting providers, container/cloud platforms, and system operators supplying the runtime environment for SplitSync (Docker hosts, Node.js runtime, PostgreSQL database hosting, and network/TLS layer). | 1.3 | 1.4 | **Monitor** (P4 — Low Imp., Low Inf.) | • Reproducible containerized deployment (Docker) with predictable CPU, memory, and storage requirements.<br>• Durable PostgreSQL persistence for versioned records and change logs, plus bounded sync traffic.<br>• Basic isolation, configuration hygiene, and security for hosted endpoints and stored group data. | `SH-02` (fault-injection proxies like Toxiproxy and heavy chaos/load tests vs. lightweight, stable runtime environment), `SH-01` (operational hardening & monitoring vs. 12-week project scope). |
+
+---
+
+## Prioritization Summary
+
+Stakeholders are prioritized according to their position in the **Importance–Influence Matrix** ([`stakeholder-matrix.pdf`](stakeholder-matrix.pdf)):
+
+| Priority | Quadrant | Stakeholders | Engagement Strategy |
+|---|---|---|---|
+| **P1 (Critical)** | **Actively Engage** (High Imp., High Inf.) | `SH-01` (Dev Team), `SH-02` (Evaluation & QA Engineer) | Collaborate closely through shared design reviews, ADRs, and continuous alignment between architecture, implementation, and fault-injection evaluation. |
+| **P2 (High)** | **Keep Satisfied** (Low–Med. Imp., High Inf.) | `SH-03` (Course Supervisors) | Satisfy all course requirements, deliverable formats (IEEE 830, ISO/IEC 25010), AI usage rules, and milestone deadlines; incorporate exercise feedback promptly. |
+| **P3 (High–Med.)** | **Keep Informed** (High Imp., Low–Med. Inf.) | `SH-04` (Group Member), `SH-05` (Group Organizer), `SH-06` (Casual User, *boundary*) | Represent end-user offline workflows clearly in use cases and UI design, and validate assumptions with real representative users during Task 9. |
+| **P4 (Low)** | **Monitor** (Low Imp., Low–Med. Inf.) | `SH-07` (Data Protection Authorities), `SH-08` (Infrastructure Providers), `SH-06` (*boundary*) | Respect regulatory and operational constraints (data minimization, synthetic data, reproducible Docker setup, bounded resource usage) without expanding core scope. |
+
+---
+
+## Key Inter-Stakeholder Conflicts & Architectural Trade-Offs
+
+| Conflict ID | Stakeholders | Conflicting Concerns | Architectural Trade-Off & Resolution Direction |
+|---|---|---|---|
+| **CF-01** | `SH-04` / `SH-06` vs. `SH-01` | Group members and casual users expect instant offline edits and effortless syncing even after long offline periods, whereas the Dev Team must preserve an authoritative, duplicate-free, consistent ledger. | **Availability vs. Consistency:** Apply edits locally right away in IndexedDB with a transactional outbox and idempotent operation IDs; mark unconfirmed entries as *provisional* until the server confirms or flags a conflict. |
+| **CF-02** | `SH-04` / `SH-06` vs. `SH-05` & `SH-01` | Regular and casual users prefer minimal effort and automatic conflict handling, whereas Group Organizers and the Dev Team reject silent data loss (LWW) and broken invariants (e.g., shares not matching the total). | **Simplicity vs. Transparency & Integrity:** Enforce financial invariants identically in the shared domain core and surface conflicts explicitly for manual resolution, while keeping LWW as a pluggable baseline for evaluation. |
+| **CF-03** | `SH-05` & `SH-04` vs. `SH-01` | End users and organizers want intuitive provisional badges, clear conflict diffs, and change history views, whereas the Dev Team faces tight 12-week schedule constraints. | **Usability vs. Feasibility:** Focus the core deliverable on clear sync states (`pending`, `confirmed`, `conflicted`) and a focused manual resolution UI; treat rule-based auto-merging as optional. |
+| **CF-04** | `SH-02` vs. `SH-01` & `SH-08` | The Evaluation & QA Engineer needs Toxiproxy fault injection, policy switching, and quantitative metrics (convergence time, traffic, manual steps), adding tooling and instrumentation overhead for developers and infrastructure providers. | **Observability & Testability vs. Lean System:** Isolate Toxiproxy and synthetic test harnesses in dedicated Docker evaluation profiles while keeping lightweight instrumentation at the Sync API and coordinator boundary. |
+| **CF-05** | `SH-03` vs. `SH-01`, `SH-04`, `SH-05` | Course Supervisors prioritize architectural depth, trade-off analysis, and formal RE rigor (IEEE 830, ISO/IEC 25010, traceability), which competes with time spent on consumer-facing feature polish. | **Architectural Depth vs. Feature Breadth:** Keep non-core consumer features (real payments, multi-currency, bank links) strictly out of scope and dedicate early milestones to requirements, ADRs, and policy evaluation. |
+| **CF-06** | `SH-07` vs. `SH-05` & `SH-02` | Organizers want clear attribution of who modified an expense and QA needs realistic workloads, whereas Data Protection Authorities require data minimization and protection of personal data. | **Transparency & Realism vs. Privacy:** Store only minimal display identifiers for edits, use purely synthetic data in evaluation, and never enter personal user data into external AI services. |
+
+---
+
+## Out-of-Scope Stakeholders
+
+Consistent with the PIBA (`PIBA/PIBA_SplitSync.pdf`), the following external groups are intentionally excluded:
+
+- **Payment Service Providers, Banks, and Multi-Currency Financial Institutions:** Real money transfers, bank links, and multi-currency support are out of scope.
+- **Native App Stores (App Store / Google Play):** SplitSync is delivered as a browser-installable React PWA rather than a native store-distributed mobile app.
+
+---
+
+## Assumptions & Planned Validation
+
+- **Grounded in project artifacts:** Concerns for `SH-01`, `SH-02`, `SH-03`, `SH-07`, and `SH-08` are derived directly from the PIBA, Exercise Sheets 1 & 2, and the planned Docker/PWA stack.
+- **Assumptions to validate (Task 9):** End-user expectations for `SH-04`, `SH-05`, and `SH-06`, especially how clearly users understand *provisional* balances and how much manual conflict-resolution effort is acceptable will be validated with representative flatmates and students in Task 9.
