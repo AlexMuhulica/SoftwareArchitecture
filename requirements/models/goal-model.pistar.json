@@ -12,7 +12,7 @@
       "nodes": [
         {
           "id": "e1",
-          "text": "G0: Shared expenses are tracked reliably, even with poor connectivity",
+          "text": "Expenses tracked reliably despite poor connectivity",
           "type": "istar.Goal",
           "x": 1400,
           "y": 60,
@@ -22,7 +22,7 @@
         },
         {
           "id": "e2",
-          "text": "G1: Member is part of the group",
+          "text": "Member is in the group",
           "type": "istar.Goal",
           "x": 170,
           "y": 200,
@@ -32,7 +32,7 @@
         },
         {
           "id": "e3",
-          "text": "G2: Expenses are recorded",
+          "text": "Expenses are recorded",
           "type": "istar.Goal",
           "x": 740,
           "y": 200,
@@ -42,7 +42,7 @@
         },
         {
           "id": "e4",
-          "text": "G3: Balances are known to all members",
+          "text": "Balances known to all members",
           "type": "istar.Goal",
           "x": 1680,
           "y": 200,
@@ -52,7 +52,7 @@
         },
         {
           "id": "e5",
-          "text": "G4: Debts are settled",
+          "text": "Debts are settled",
           "type": "istar.Goal",
           "x": 2170,
           "y": 200,
@@ -62,7 +62,7 @@
         },
         {
           "id": "e6",
-          "text": "G5: Changes to expenses are transparent",
+          "text": "Changes are transparent",
           "type": "istar.Goal",
           "x": 2460,
           "y": 200,
@@ -72,7 +72,7 @@
         },
         {
           "id": "e7",
-          "text": "G6: Members agree on expense data",
+          "text": "Members agree on expenses",
           "type": "istar.Goal",
           "x": 2640,
           "y": 200,
@@ -82,7 +82,7 @@
         },
         {
           "id": "e14",
-          "text": "G7: Own personal data stays under control",
+          "text": "Own data under control",
           "type": "istar.Goal",
           "x": 3000,
           "y": 60,
@@ -92,7 +92,7 @@
         },
         {
           "id": "e15",
-          "text": "T1.1: Join with an account",
+          "text": "Join with account",
           "type": "istar.Task",
           "x": 80,
           "y": 350,
@@ -102,7 +102,7 @@
         },
         {
           "id": "e16",
-          "text": "T1.2: Join via invite link without an account",
+          "text": "Join via invite link",
           "type": "istar.Task",
           "x": 250,
           "y": 350,
@@ -112,7 +112,7 @@
         },
         {
           "id": "e19",
-          "text": "T2.1: Enter expense details (amount, payer, description)",
+          "text": "Enter expense details",
           "type": "istar.Task",
           "x": 560,
           "y": 350,
@@ -122,7 +122,7 @@
         },
         {
           "id": "e20",
-          "text": "G2.1: Split of the expense is defined",
+          "text": "Split is defined",
           "type": "istar.Goal",
           "x": 830,
           "y": 350,
@@ -132,7 +132,7 @@
         },
         {
           "id": "e21",
-          "text": "G2.2: Expense reaches the whole group",
+          "text": "Expense reaches the group",
           "type": "istar.Goal",
           "x": 1190,
           "y": 350,
@@ -142,7 +142,7 @@
         },
         {
           "id": "e25",
-          "text": "T2.3: Split equally",
+          "text": "Split equally",
           "type": "istar.Task",
           "x": 650,
           "y": 510,
@@ -152,7 +152,7 @@
         },
         {
           "id": "e26",
-          "text": "T2.4: Split by percentage",
+          "text": "Split by percentage",
           "type": "istar.Task",
           "x": 830,
           "y": 510,
@@ -162,7 +162,7 @@
         },
         {
           "id": "e27",
-          "text": "T2.5: Split by exact amounts",
+          "text": "Split by exact amounts",
           "type": "istar.Task",
           "x": 1010,
           "y": 510,
@@ -172,7 +172,7 @@
         },
         {
           "id": "e31",
-          "text": "T2.6: Share expense immediately while online",
+          "text": "Share immediately online",
           "type": "istar.Task",
           "x": 1190,
           "y": 510,
@@ -182,7 +182,7 @@
         },
         {
           "id": "e32",
-          "text": "T2.7: Record offline and share when connected again",
+          "text": "Record offline, share later",
           "type": "istar.Task",
           "x": 1370,
           "y": 510,
@@ -192,7 +192,7 @@
         },
         {
           "id": "e35",
-          "text": "G3.1: Balances reflect all expenses and settlements",
+          "text": "Balances follow from expenses",
           "type": "istar.Goal",
           "x": 1500,
           "y": 350,
@@ -202,7 +202,7 @@
         },
         {
           "id": "e36",
-          "text": "T3.1: View own and group balances",
+          "text": "View balances",
           "type": "istar.Task",
           "x": 1680,
           "y": 350,
@@ -212,7 +212,7 @@
         },
         {
           "id": "e37",
-          "text": "T3.2: See which expenses are still provisional",
+          "text": "See provisional expenses",
           "type": "istar.Task",
           "x": 1860,
           "y": 350,
@@ -222,7 +222,7 @@
         },
         {
           "id": "e41",
-          "text": "T4.1: See who should pay whom",
+          "text": "See who pays whom",
           "type": "istar.Task",
           "x": 2080,
           "y": 350,
@@ -232,7 +232,7 @@
         },
         {
           "id": "e42",
-          "text": "T4.2: Record a settlement payment",
+          "text": "Record settlement",
           "type": "istar.Task",
           "x": 2260,
           "y": 350,
@@ -242,7 +242,7 @@
         },
         {
           "id": "e45",
-          "text": "T5.1: View change history of an expense",
+          "text": "View change history",
           "type": "istar.Task",
           "x": 2460,
           "y": 350,
@@ -252,7 +252,7 @@
         },
         {
           "id": "e47",
-          "text": "T6.1: Resolve conflicting edits of the same expense",
+          "text": "Resolve conflicting edits",
           "type": "istar.Task",
           "x": 2640,
           "y": 350,
@@ -262,7 +262,7 @@
         },
         {
           "id": "e49",
-          "text": "T7.1: View own stored data",
+          "text": "View own data",
           "type": "istar.Task",
           "x": 2910,
           "y": 200,
@@ -272,7 +272,7 @@
         },
         {
           "id": "e50",
-          "text": "T7.2: Delete own account and data",
+          "text": "Delete own account",
           "type": "istar.Task",
           "x": 3090,
           "y": 200,
@@ -282,9 +282,9 @@
         },
         {
           "id": "e53",
-          "text": "Q4: Personal data is protected",
+          "text": "Personal data protected",
           "type": "istar.Quality",
-          "x": 300,
+          "x": 500,
           "y": 720,
           "customProperties": {
             "Description": ""
@@ -292,7 +292,7 @@
         },
         {
           "id": "e54",
-          "text": "Q2: Recording an expense is quick and easy",
+          "text": "Quick and easy to use",
           "type": "istar.Quality",
           "x": 850,
           "y": 720,
@@ -302,7 +302,7 @@
         },
         {
           "id": "e55",
-          "text": "Q3: App is usable without internet",
+          "text": "Usable without internet",
           "type": "istar.Quality",
           "x": 1300,
           "y": 720,
@@ -312,7 +312,7 @@
         },
         {
           "id": "e56",
-          "text": "Q5: No expense is lost or recorded twice",
+          "text": "No lost or duplicate expenses",
           "type": "istar.Quality",
           "x": 1700,
           "y": 720,
@@ -322,7 +322,7 @@
         },
         {
           "id": "e57",
-          "text": "Q1: Balances are trustworthy",
+          "text": "Balances are trustworthy",
           "type": "istar.Quality",
           "x": 2150,
           "y": 720,
@@ -344,7 +344,7 @@
       "nodes": [
         {
           "id": "e82",
-          "text": "O1: Group is managed",
+          "text": "Group is managed",
           "type": "istar.Goal",
           "x": 700,
           "y": 1060,
@@ -354,7 +354,7 @@
         },
         {
           "id": "e83",
-          "text": "TO1.1: Create group",
+          "text": "Create group",
           "type": "istar.Task",
           "x": 500,
           "y": 1210,
@@ -364,7 +364,7 @@
         },
         {
           "id": "e84",
-          "text": "TO1.2: Invite members",
+          "text": "Invite members",
           "type": "istar.Task",
           "x": 700,
           "y": 1210,
@@ -374,7 +374,7 @@
         },
         {
           "id": "e85",
-          "text": "TO1.3: Remove a member",
+          "text": "Remove member",
           "type": "istar.Task",
           "x": 900,
           "y": 1210,
@@ -389,7 +389,7 @@
   "dependencies": [
     {
       "id": "e92",
-      "text": "Invitation to the group",
+      "text": "Invitation",
       "type": "istar.Resource",
       "x": 330,
       "y": 880,
@@ -552,52 +552,10 @@
       "target": "e14"
     },
     {
-      "id": "e58",
-      "type": "istar.ContributionLink",
-      "source": "e15",
-      "target": "e57",
-      "label": "help"
-    },
-    {
-      "id": "e59",
-      "type": "istar.ContributionLink",
-      "source": "e15",
-      "target": "e53",
-      "label": "hurt"
-    },
-    {
       "id": "e60",
       "type": "istar.ContributionLink",
       "source": "e16",
       "target": "e54",
-      "label": "help"
-    },
-    {
-      "id": "e61",
-      "type": "istar.ContributionLink",
-      "source": "e16",
-      "target": "e53",
-      "label": "help"
-    },
-    {
-      "id": "e62",
-      "type": "istar.ContributionLink",
-      "source": "e25",
-      "target": "e54",
-      "label": "help"
-    },
-    {
-      "id": "e63",
-      "type": "istar.ContributionLink",
-      "source": "e27",
-      "target": "e54",
-      "label": "hurt"
-    },
-    {
-      "id": "e64",
-      "type": "istar.ContributionLink",
-      "source": "e31",
-      "target": "e57",
       "label": "help"
     },
     {
@@ -629,13 +587,6 @@
       "label": "make"
     },
     {
-      "id": "e69",
-      "type": "istar.ContributionLink",
-      "source": "e42",
-      "target": "e57",
-      "label": "help"
-    },
-    {
       "id": "e70",
       "type": "istar.ContributionLink",
       "source": "e45",
@@ -662,13 +613,6 @@
       "source": "e47",
       "target": "e54",
       "label": "hurt"
-    },
-    {
-      "id": "e74",
-      "type": "istar.ContributionLink",
-      "source": "e49",
-      "target": "e53",
-      "label": "help"
     },
     {
       "id": "e75",
@@ -742,152 +686,152 @@
   ],
   "display": {
     "e1": {
-      "width": 190,
-      "height": 70
+      "width": 170,
+      "height": 56
     },
     "e2": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e3": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e4": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e5": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e6": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e7": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e14": {
-      "width": 170,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e15": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e16": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e19": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e20": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e21": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e25": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e26": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e27": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e31": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e32": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e35": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e36": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e37": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e41": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e42": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e45": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e47": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e49": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e50": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e53": {
-      "width": 170,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e54": {
-      "width": 170,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e55": {
-      "width": 170,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e56": {
-      "width": 170,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e57": {
-      "width": 170,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e82": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e83": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e84": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e85": {
-      "width": 150,
-      "height": 70
+      "width": 140,
+      "height": 56
     },
     "e92": {
-      "width": 150,
-      "height": 50
+      "width": 120,
+      "height": 44
     }
   },
   "tool": "pistar.2.1.0",
