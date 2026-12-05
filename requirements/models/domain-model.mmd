@@ -1,0 +1,67 @@
+classDiagram
+  direction LR
+
+  class User {
+    name : String
+    email : String [0..1]
+  }
+
+  class Group {
+    name : String
+    currency : CurrencyCode
+    createdAt : DateTime
+  }
+
+  class Membership {
+    role : Role
+    joinedAt : DateTime
+    leftAt : DateTime [0..1]
+    /balance : Decimal
+  }
+
+  class Expense {
+    description : String
+    amount : Decimal
+    date : Date
+    splitMethod : SplitMethod
+  }
+
+  class Share {
+    amount : Decimal
+    percentage : Decimal [0..1]
+  }
+
+  class Settlement {
+    amount : Decimal
+    date : Date
+  }
+
+  class ExpenseChange {
+    changedAt : DateTime
+    summary : String
+  }
+
+  class Role {
+    <<enumeration>>
+    MEMBER
+    ORGANIZER
+  }
+
+  class SplitMethod {
+    <<enumeration>>
+    EQUAL
+    PERCENTAGE
+    EXACT_AMOUNTS
+  }
+
+  User "1" -- "0..*" Membership : has
+  Group "1" *-- "1..*" Membership : consists of
+  Group "1" *-- "0..*" Expense : contains
+  Group "1" *-- "0..*" Settlement : contains
+  Expense "0..*" -- "1" Membership : paid by
+  Expense "1" *-- "1..*" Share : split into
+  Share "0..*" -- "1" Membership : owed by
+  Settlement "0..*" -- "1" Membership : paid by
+  Settlement "0..*" -- "1" Membership : paid to
+  Expense "1" *-- "0..*" ExpenseChange : history
+  ExpenseChange "0..*" -- "1" Membership : made by
