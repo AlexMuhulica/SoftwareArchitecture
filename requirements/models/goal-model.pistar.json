@@ -1,0 +1,848 @@
+{
+  "actors": [
+    {
+      "id": "e89",
+      "text": "Group Member",
+      "type": "istar.Role",
+      "x": 40,
+      "y": 10,
+      "customProperties": {
+        "Description": "Any member of an expense sharing group (SH-04, SH-06)"
+      },
+      "nodes": [
+        {
+          "id": "e1",
+          "text": "Expenses tracked reliably despite poor connectivity",
+          "type": "istar.Goal",
+          "x": 1400,
+          "y": 60,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e2",
+          "text": "Member is in the group",
+          "type": "istar.Goal",
+          "x": 170,
+          "y": 200,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e3",
+          "text": "Expenses are recorded",
+          "type": "istar.Goal",
+          "x": 740,
+          "y": 200,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e4",
+          "text": "Balances known to all members",
+          "type": "istar.Goal",
+          "x": 1680,
+          "y": 200,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e5",
+          "text": "Debts are settled",
+          "type": "istar.Goal",
+          "x": 2170,
+          "y": 200,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e6",
+          "text": "Changes are transparent",
+          "type": "istar.Goal",
+          "x": 2460,
+          "y": 200,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e7",
+          "text": "Members agree on expenses",
+          "type": "istar.Goal",
+          "x": 2640,
+          "y": 200,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e14",
+          "text": "Own data under control",
+          "type": "istar.Goal",
+          "x": 3000,
+          "y": 60,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e15",
+          "text": "Join with account",
+          "type": "istar.Task",
+          "x": 80,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e16",
+          "text": "Join via invite link",
+          "type": "istar.Task",
+          "x": 250,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e19",
+          "text": "Enter expense details",
+          "type": "istar.Task",
+          "x": 560,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e20",
+          "text": "Split is defined",
+          "type": "istar.Goal",
+          "x": 830,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e21",
+          "text": "Expense reaches the group",
+          "type": "istar.Goal",
+          "x": 1190,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e25",
+          "text": "Split equally",
+          "type": "istar.Task",
+          "x": 650,
+          "y": 510,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e26",
+          "text": "Split by percentage",
+          "type": "istar.Task",
+          "x": 830,
+          "y": 510,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e27",
+          "text": "Split by exact amounts",
+          "type": "istar.Task",
+          "x": 1010,
+          "y": 510,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e31",
+          "text": "Share immediately online",
+          "type": "istar.Task",
+          "x": 1190,
+          "y": 510,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e32",
+          "text": "Record offline, share later",
+          "type": "istar.Task",
+          "x": 1370,
+          "y": 510,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e35",
+          "text": "Balances follow from expenses",
+          "type": "istar.Goal",
+          "x": 1500,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e36",
+          "text": "View balances",
+          "type": "istar.Task",
+          "x": 1680,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e37",
+          "text": "See provisional expenses",
+          "type": "istar.Task",
+          "x": 1860,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e41",
+          "text": "See who pays whom",
+          "type": "istar.Task",
+          "x": 2080,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e42",
+          "text": "Record settlement",
+          "type": "istar.Task",
+          "x": 2260,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e45",
+          "text": "View change history",
+          "type": "istar.Task",
+          "x": 2460,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e47",
+          "text": "Resolve conflicting edits",
+          "type": "istar.Task",
+          "x": 2640,
+          "y": 350,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e49",
+          "text": "View own data",
+          "type": "istar.Task",
+          "x": 2910,
+          "y": 200,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e50",
+          "text": "Delete own account",
+          "type": "istar.Task",
+          "x": 3090,
+          "y": 200,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e53",
+          "text": "Personal data protected",
+          "type": "istar.Quality",
+          "x": 500,
+          "y": 720,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e54",
+          "text": "Quick and easy to use",
+          "type": "istar.Quality",
+          "x": 850,
+          "y": 720,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e55",
+          "text": "Usable without internet",
+          "type": "istar.Quality",
+          "x": 1300,
+          "y": 720,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e56",
+          "text": "No lost or duplicate expenses",
+          "type": "istar.Quality",
+          "x": 1700,
+          "y": 720,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e57",
+          "text": "Balances are trustworthy",
+          "type": "istar.Quality",
+          "x": 2150,
+          "y": 720,
+          "customProperties": {
+            "Description": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "e90",
+      "text": "Group Organizer",
+      "type": "istar.Role",
+      "x": 380,
+      "y": 1000,
+      "customProperties": {
+        "Description": "Member who creates and manages the group (SH-05)"
+      },
+      "nodes": [
+        {
+          "id": "e82",
+          "text": "Group is managed",
+          "type": "istar.Goal",
+          "x": 700,
+          "y": 1060,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e83",
+          "text": "Create group",
+          "type": "istar.Task",
+          "x": 500,
+          "y": 1210,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e84",
+          "text": "Invite members",
+          "type": "istar.Task",
+          "x": 700,
+          "y": 1210,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "e85",
+          "text": "Remove member",
+          "type": "istar.Task",
+          "x": 900,
+          "y": 1210,
+          "customProperties": {
+            "Description": ""
+          }
+        }
+      ]
+    }
+  ],
+  "orphans": [],
+  "dependencies": [
+    {
+      "id": "e92",
+      "text": "Invitation",
+      "type": "istar.Resource",
+      "x": 330,
+      "y": 880,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "e16",
+      "target": "e84"
+    }
+  ],
+  "links": [
+    {
+      "id": "e8",
+      "type": "istar.AndRefinementLink",
+      "source": "e2",
+      "target": "e1"
+    },
+    {
+      "id": "e9",
+      "type": "istar.AndRefinementLink",
+      "source": "e3",
+      "target": "e1"
+    },
+    {
+      "id": "e10",
+      "type": "istar.AndRefinementLink",
+      "source": "e4",
+      "target": "e1"
+    },
+    {
+      "id": "e11",
+      "type": "istar.AndRefinementLink",
+      "source": "e5",
+      "target": "e1"
+    },
+    {
+      "id": "e12",
+      "type": "istar.AndRefinementLink",
+      "source": "e6",
+      "target": "e1"
+    },
+    {
+      "id": "e13",
+      "type": "istar.AndRefinementLink",
+      "source": "e7",
+      "target": "e1"
+    },
+    {
+      "id": "e17",
+      "type": "istar.OrRefinementLink",
+      "source": "e15",
+      "target": "e2"
+    },
+    {
+      "id": "e18",
+      "type": "istar.OrRefinementLink",
+      "source": "e16",
+      "target": "e2"
+    },
+    {
+      "id": "e22",
+      "type": "istar.AndRefinementLink",
+      "source": "e19",
+      "target": "e3"
+    },
+    {
+      "id": "e23",
+      "type": "istar.AndRefinementLink",
+      "source": "e20",
+      "target": "e3"
+    },
+    {
+      "id": "e24",
+      "type": "istar.AndRefinementLink",
+      "source": "e21",
+      "target": "e3"
+    },
+    {
+      "id": "e28",
+      "type": "istar.OrRefinementLink",
+      "source": "e25",
+      "target": "e20"
+    },
+    {
+      "id": "e29",
+      "type": "istar.OrRefinementLink",
+      "source": "e26",
+      "target": "e20"
+    },
+    {
+      "id": "e30",
+      "type": "istar.OrRefinementLink",
+      "source": "e27",
+      "target": "e20"
+    },
+    {
+      "id": "e33",
+      "type": "istar.OrRefinementLink",
+      "source": "e31",
+      "target": "e21"
+    },
+    {
+      "id": "e34",
+      "type": "istar.OrRefinementLink",
+      "source": "e32",
+      "target": "e21"
+    },
+    {
+      "id": "e38",
+      "type": "istar.AndRefinementLink",
+      "source": "e35",
+      "target": "e4"
+    },
+    {
+      "id": "e39",
+      "type": "istar.AndRefinementLink",
+      "source": "e36",
+      "target": "e4"
+    },
+    {
+      "id": "e40",
+      "type": "istar.AndRefinementLink",
+      "source": "e37",
+      "target": "e4"
+    },
+    {
+      "id": "e43",
+      "type": "istar.AndRefinementLink",
+      "source": "e41",
+      "target": "e5"
+    },
+    {
+      "id": "e44",
+      "type": "istar.AndRefinementLink",
+      "source": "e42",
+      "target": "e5"
+    },
+    {
+      "id": "e46",
+      "type": "istar.AndRefinementLink",
+      "source": "e45",
+      "target": "e6"
+    },
+    {
+      "id": "e48",
+      "type": "istar.AndRefinementLink",
+      "source": "e47",
+      "target": "e7"
+    },
+    {
+      "id": "e51",
+      "type": "istar.AndRefinementLink",
+      "source": "e49",
+      "target": "e14"
+    },
+    {
+      "id": "e52",
+      "type": "istar.AndRefinementLink",
+      "source": "e50",
+      "target": "e14"
+    },
+    {
+      "id": "e60",
+      "type": "istar.ContributionLink",
+      "source": "e16",
+      "target": "e54",
+      "label": "help"
+    },
+    {
+      "id": "e65",
+      "type": "istar.ContributionLink",
+      "source": "e31",
+      "target": "e55",
+      "label": "hurt"
+    },
+    {
+      "id": "e66",
+      "type": "istar.ContributionLink",
+      "source": "e32",
+      "target": "e55",
+      "label": "make"
+    },
+    {
+      "id": "e67",
+      "type": "istar.ContributionLink",
+      "source": "e32",
+      "target": "e57",
+      "label": "hurt"
+    },
+    {
+      "id": "e68",
+      "type": "istar.ContributionLink",
+      "source": "e35",
+      "target": "e57",
+      "label": "make"
+    },
+    {
+      "id": "e70",
+      "type": "istar.ContributionLink",
+      "source": "e45",
+      "target": "e57",
+      "label": "help"
+    },
+    {
+      "id": "e71",
+      "type": "istar.ContributionLink",
+      "source": "e45",
+      "target": "e53",
+      "label": "hurt"
+    },
+    {
+      "id": "e72",
+      "type": "istar.ContributionLink",
+      "source": "e47",
+      "target": "e57",
+      "label": "help"
+    },
+    {
+      "id": "e73",
+      "type": "istar.ContributionLink",
+      "source": "e47",
+      "target": "e54",
+      "label": "hurt"
+    },
+    {
+      "id": "e75",
+      "type": "istar.ContributionLink",
+      "source": "e50",
+      "target": "e53",
+      "label": "make"
+    },
+    {
+      "id": "e76",
+      "type": "istar.ContributionLink",
+      "source": "e37",
+      "target": "e57",
+      "label": "help"
+    },
+    {
+      "id": "e77",
+      "type": "istar.ContributionLink",
+      "source": "e32",
+      "target": "e56",
+      "label": "hurt"
+    },
+    {
+      "id": "e78",
+      "type": "istar.QualificationLink",
+      "source": "e54",
+      "target": "e3"
+    },
+    {
+      "id": "e79",
+      "type": "istar.QualificationLink",
+      "source": "e55",
+      "target": "e21"
+    },
+    {
+      "id": "e80",
+      "type": "istar.QualificationLink",
+      "source": "e56",
+      "target": "e21"
+    },
+    {
+      "id": "e81",
+      "type": "istar.QualificationLink",
+      "source": "e57",
+      "target": "e4"
+    },
+    {
+      "id": "e86",
+      "type": "istar.AndRefinementLink",
+      "source": "e83",
+      "target": "e82"
+    },
+    {
+      "id": "e87",
+      "type": "istar.AndRefinementLink",
+      "source": "e84",
+      "target": "e82"
+    },
+    {
+      "id": "e88",
+      "type": "istar.AndRefinementLink",
+      "source": "e85",
+      "target": "e82"
+    },
+    {
+      "id": "e91",
+      "type": "istar.IsALink",
+      "source": "e90",
+      "target": "e89"
+    }
+  ],
+  "display": {
+    "e1": {
+      "width": 170,
+      "height": 56
+    },
+    "e2": {
+      "width": 140,
+      "height": 56
+    },
+    "e3": {
+      "width": 140,
+      "height": 56
+    },
+    "e4": {
+      "width": 140,
+      "height": 56
+    },
+    "e5": {
+      "width": 140,
+      "height": 56
+    },
+    "e6": {
+      "width": 140,
+      "height": 56
+    },
+    "e7": {
+      "width": 140,
+      "height": 56
+    },
+    "e14": {
+      "width": 140,
+      "height": 56
+    },
+    "e15": {
+      "width": 140,
+      "height": 56
+    },
+    "e16": {
+      "width": 140,
+      "height": 56
+    },
+    "e19": {
+      "width": 140,
+      "height": 56
+    },
+    "e20": {
+      "width": 140,
+      "height": 56
+    },
+    "e21": {
+      "width": 140,
+      "height": 56
+    },
+    "e25": {
+      "width": 140,
+      "height": 56
+    },
+    "e26": {
+      "width": 140,
+      "height": 56
+    },
+    "e27": {
+      "width": 140,
+      "height": 56
+    },
+    "e31": {
+      "width": 140,
+      "height": 56
+    },
+    "e32": {
+      "width": 140,
+      "height": 56
+    },
+    "e35": {
+      "width": 140,
+      "height": 56
+    },
+    "e36": {
+      "width": 140,
+      "height": 56
+    },
+    "e37": {
+      "width": 140,
+      "height": 56
+    },
+    "e41": {
+      "width": 140,
+      "height": 56
+    },
+    "e42": {
+      "width": 140,
+      "height": 56
+    },
+    "e45": {
+      "width": 140,
+      "height": 56
+    },
+    "e47": {
+      "width": 140,
+      "height": 56
+    },
+    "e49": {
+      "width": 140,
+      "height": 56
+    },
+    "e50": {
+      "width": 140,
+      "height": 56
+    },
+    "e53": {
+      "width": 140,
+      "height": 56
+    },
+    "e54": {
+      "width": 140,
+      "height": 56
+    },
+    "e55": {
+      "width": 140,
+      "height": 56
+    },
+    "e56": {
+      "width": 140,
+      "height": 56
+    },
+    "e57": {
+      "width": 140,
+      "height": 56
+    },
+    "e82": {
+      "width": 140,
+      "height": 56
+    },
+    "e83": {
+      "width": 140,
+      "height": 56
+    },
+    "e84": {
+      "width": 140,
+      "height": 56
+    },
+    "e85": {
+      "width": 140,
+      "height": 56
+    },
+    "e92": {
+      "width": 120,
+      "height": 44
+    }
+  },
+  "tool": "pistar.2.1.0",
+  "istar": "2.0",
+  "saveDate": "Wed, 02 Dec 2026 18:57:44 GMT",
+  "diagram": {
+    "width": 3350,
+    "height": 1350,
+    "name": "SplitSync Goal Model",
+    "customProperties": {
+      "Description": ""
+    }
+  }
+}
