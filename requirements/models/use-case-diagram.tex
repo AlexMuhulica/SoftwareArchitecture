@@ -1,0 +1,165 @@
+% System-Wide UML Use Case Diagram -- SplitSync
+% Software Architecture Lab, WS 2026/27, University of Stuttgart
+% Editable TikZ source for use-case-diagram.pdf
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% Color palette matching project deliverables
+\definecolor{sysFill}{HTML}{F8FAFC}
+\definecolor{sysBorder}{HTML}{2C3E50}
+\definecolor{ucFill}{HTML}{EEF4FB}
+\definecolor{ucBorder}{HTML}{345D8A}
+\definecolor{ucCoreFill}{HTML}{D6E8FA}
+\definecolor{ucCoreBorder}{HTML}{1A4D8F}
+\definecolor{ucIncFill}{HTML}{F4F1FA}
+\definecolor{ucIncBorder}{HTML}{6C3483}
+\definecolor{actorDark}{HTML}{1F2D3D}
+\definecolor{sysActorFill}{HTML}{FEF9E7}
+\definecolor{sysActorBorder}{HTML}{B9770E}
+
+% Macro to draw a clean UML stick-figure actor at (x,y) with node anchor at torso
+\newcommand{\umlactor}[4]{%
+  % #1 = node name, #2 = x, #3 = y, #4 = label
+  \begin{scope}[shift={(#2,#3)}]
+    \draw[actorDark, line width=1pt] (0, 0.58) circle (0.18);
+    \draw[actorDark, line width=1pt] (0, 0.40) -- (0, -0.18);
+    \draw[actorDark, line width=1pt] (-0.30, 0.22) -- (0.30, 0.22);
+    \draw[actorDark, line width=1pt] (0, -0.18) -- (-0.26, -0.62);
+    \draw[actorDark, line width=1pt] (0, -0.18) -- (0.26, -0.62);
+    \node[font=\footnotesize\bfseries, text=actorDark, align=center, anchor=north]
+      (#1-lbl) at (0, -0.68) {#4};
+    \coordinate (#1-east) at (0.34, 0.12);
+    \coordinate (#1-top) at (0, 0.85);
+    \coordinate (#1-bot) at (0, -1.52);
+  \end{scope}
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\textbf{SplitSync — UML Use Case Diagram}}\\[0.3em]
+  {\normalsize Software Architecture Lab (WS 2026/27) \textbullet\ Team New York \textbullet\ Task 6 Deliverable}
+\end{center}
+
+\vspace{0.4em}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+  % Styles
+  \tikzset{
+    uc/.style={
+      ellipse, draw=ucBorder, fill=ucFill, line width=0.8pt,
+      font=\scriptsize, text=actorDark, align=center,
+      minimum width=4.4cm, minimum height=1.08cm, inner sep=2pt
+    },
+    uccore/.style={
+      ellipse, draw=ucCoreBorder, fill=ucCoreFill, line width=1.35pt,
+      font=\scriptsize, text=actorDark, align=center,
+      minimum width=4.4cm, minimum height=1.14cm, inner sep=2pt
+    },
+    ucinc/.style={
+      ellipse, draw=ucIncBorder, fill=ucIncFill, line width=0.9pt,
+      font=\scriptsize, text=actorDark, align=center,
+      minimum width=3.9cm, minimum height=1.14cm, inner sep=2pt
+    },
+    sysactor/.style={
+      rectangle, draw=sysActorBorder, fill=sysActorFill, line width=1pt,
+      rounded corners=2pt, font=\scriptsize, text=actorDark, align=center,
+      minimum width=2.75cm, minimum height=1.25cm, inner sep=4pt
+    },
+    assoc/.style={draw=actorDark!85, line width=0.75pt},
+    inc/.style={draw=ucIncBorder, dashed, line width=0.85pt, -{Straight Barb[length=5.5pt, width=4.5pt]}},
+    ext/.style={draw=ucCoreBorder, dashed, line width=0.9pt, -{Straight Barb[length=5.5pt, width=4.5pt]}},
+    gen/.style={draw=actorDark, line width=0.95pt, -{Triangle[open, length=7.5pt, width=6.5pt]}}
+  }
+
+  % --- System Boundary ---
+  \draw[sysBorder, fill=sysFill, line width=1.2pt, rounded corners=2pt]
+    (3.35, -0.75) rectangle (14.85, 19.65);
+  \node[anchor=north west, font=\small\bfseries, text=sysBorder]
+    at (3.60, 19.45) {SplitSync System};
+
+  % --- Left Column Use Cases (Group Member) ---
+  \node[uc]     (uc4)  at (6.40, 18.25) {\textbf{UC4:} Add Shared Expense};
+  \node[uccore] (uc1)  at (6.40, 16.40) {\textbf{UC1:} Edit Shared Expense};
+  \node[uccore] (uc3)  at (6.40, 14.35) {\textbf{UC3:} Resolve Expense\\Conflict};
+  \node[uccore] (uc2)  at (6.40, 11.75) {\textbf{UC2:} Synchronize\\Offline Changes};
+  \node[uc]     (uc6)  at (6.40,  9.75) {\textbf{UC6:} View Balances \&\\Provisional Status};
+  \node[uc]     (uc7)  at (6.40,  8.15) {\textbf{UC7:} View Expense\\Change History};
+  \node[uc]     (uc8)  at (6.40,  6.55) {\textbf{UC8:} Record Settlement};
+  \node[uc]     (uc9)  at (6.40,  4.95) {\textbf{UC9:} Join Group};
+  \node[uc]     (uc10) at (6.40,  3.35) {\textbf{UC10:} Manage Own Data\\\& Account};
+
+  % --- Left Column Use Cases (Group Organizer only) ---
+  \node[uc]     (uc11) at (6.40,  1.65) {\textbf{UC11:} Create Group};
+  \node[uc]     (uc12) at (6.40,  0.15) {\textbf{UC12:} Manage Group\\Members};
+
+  % --- Right Column Use Case (Included Domain Core Validation) ---
+  \node[ucinc]  (uc5)  at (12.50, 16.40) {\textbf{UC5:} Validate Expense\\\& Shares};
+
+  % --- Actors ---
+  \umlactor{member}{1.20}{10.80}{Group\\Member}
+  \umlactor{org}{1.20}{1.05}{Group\\Organizer}
+
+  % Actor Generalization: Group Organizer is a Group Member
+  \draw[gen] (org-top) -- (member-bot);
+  \node[font=\tiny\itshape, text=actorDark, rotate=90, anchor=south]
+    at (1.05, 5.6) {generalization};
+
+  % Secondary / System Actor on the right
+  \node[sysactor] (timer) at (16.65, 11.75) {\guillemotleft actor\guillemotright\\[0.15em]\textbf{Connectivity /}\\\textbf{Sync Timer}};
+
+  % --- Associations: Group Member ---
+  \foreach \u in {uc4, uc1, uc3, uc2, uc6, uc7, uc8, uc9, uc10} {
+    \draw[assoc] (member-east) -- (\u.west);
+  }
+
+  % --- Associations: Group Organizer ---
+  \draw[assoc] (org-east) -- (uc11.west);
+  \draw[assoc] (org-east) -- (uc12.west);
+
+  % --- Association: Secondary Actor ---
+  \draw[assoc] (uc2.east) -- (timer.west);
+
+  % --- <<include>> relationships to UC5 ---
+  \draw[inc] (uc4.east) -- node[above, sloped, font=\tiny\itshape, text=ucIncBorder, pos=0.48] {\guillemotleft include\guillemotright} (uc5.north west);
+  \draw[inc] (uc1.east) -- node[above, font=\tiny\itshape, text=ucIncBorder] {\guillemotleft include\guillemotright} (uc5.west);
+  \draw[inc] (uc3.east) -- node[below, sloped, font=\tiny\itshape, text=ucIncBorder, pos=0.52] {\guillemotleft include\guillemotright} (uc5.south west);
+
+  % --- <<extend>> relationship: UC3 extends UC2 ---
+  \draw[ext] (uc3.south) -- (uc2.north)
+    node[midway, right=4pt, font=\tiny, text=ucCoreBorder, align=left]
+    {\textit{\guillemotleft extend\guillemotright}\\ {[conflict detected in manual mode]}};
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3em}
+
+% Compact Legend
+\begin{center}
+\footnotesize
+\begin{tikzpicture}[baseline=-0.5ex]
+  \node[ellipse, draw=ucCoreBorder, fill=ucCoreFill, line width=1.2pt, minimum width=0.75cm, minimum height=0.32cm] at (0,0) {};
+\end{tikzpicture}\ Core Use Case (detailed specification in \texttt{use-cases/})\hspace{1.2em}
+\begin{tikzpicture}[baseline=-0.5ex]
+  \node[ellipse, draw=ucBorder, fill=ucFill, line width=0.8pt, minimum width=0.75cm, minimum height=0.32cm] at (0,0) {};
+\end{tikzpicture}\ System Use Case\hspace{1.2em}
+\begin{tikzpicture}[baseline=-0.5ex]
+  \node[ellipse, draw=ucIncBorder, fill=ucIncFill, line width=0.9pt, minimum width=0.75cm, minimum height=0.32cm] at (0,0) {};
+\end{tikzpicture}\ Included Sub-Use Case
+\end{center}
+
+\end{document}
