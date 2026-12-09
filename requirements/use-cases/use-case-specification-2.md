@@ -1,56 +1,55 @@
 # UC2: Synchronize Offline Changes
 
-*SplitSync: Task 6 Use Case Model | Team New York | PIBA Software Architecture Lab, WS 2026/27*
+*SplitSync: Task 6 Use Case Model | Team New York | Software Architecture Lab, WS 2026/27*
 
 | Section | Content |
 |---|---|
 | **ID** | UC2 |
 | **Name** | Synchronize Offline Changes |
 | **Author** | Team New York (Alexander Muhulica, Yasin Tuezen, Rahul Bane, Malik Usman Arshad) |
-| **Version** | V 1.1 |
-| **Actor** | Primary: Group Member<br>Secondary: Connectivity / Sync Timer (starts the use case automatically) |
-| **Goal** | Send queued outbox operations to the Sync Server and pull remote changes, so that all replicas converge without duplicate bookings or silent invariant violations. |
-| **Description** | The SplitSync client sends its queued outbox operations in a batch to the Sync Server. The Sync Server checks each operation for duplicates and version conflicts, commits the valid ones, and returns acknowledgments with new remote changes. The client then updates its local replica and marks the synchronized data as confirmed. |
-| **Input data / functions** | Outbox operations (`opId`, `expenseId`, `baseVersion`, mutation), last change-log cursor; functions: idempotency check, version check, domain validation, change-log append. |
-| **Result** | The local replica and the server agree on the latest version, and the outbox holds only operations that are not yet acknowledged. |
-| **Preconditions** | 1. The client has network connectivity to the Sync Server.<br>2. The client holds a valid group membership session and a local replica with zero or more pending outbox operations. |
-| **Postconditions** | **Success:** The client has removed all acknowledged operations from the outbox, merged remote changes into IndexedDB, changed the affected expenses from provisional to confirmed, and updated the balances to the latest server version.<br>**Conflict / partial failure:** The client has flagged conflicting operations for resolution (manual mode). Unacknowledged operations remain in the outbox for an idempotent retry. |
+| **Version** | V 1.2 |
+| **Actor** | Primary: Group Member (`SH-04`, `SH-06`; inherited by Group Organizer `SH-05`)<br>Secondary: Connectivity / Sync Timer (`«actor»`, triggers sync automatically on reconnect or interval) |
+| **Related Goals & Constraints** | Goals: `G0`, `G2.2`, `G3`, `G6`, `T2.6`, `T2.7`, `T3.2`, `Q1`, `Q3`, `Q5`<br>Domain Constraints: `C1`–`C8` |
+| **Goal** | Transmit queued outbox operations to the Sync Server and pull remote changes so all group replicas converge without duplicate bookings or silent invariant violations. |
+| **Description** | The SplitSync client sends queued outbox operations in a batch to the Sync Server along with its last change-log cursor. The Sync Server deduplicates retried operations via `opId`, checks optimistic version preconditions (`baseVersion`), runs shared domain core validation, commits valid changes, and returns acknowledgments plus remote deltas. The client applies the response atomically and marks synchronized expenses as *confirmed*. |
+| **Input data / functions** | Outbox operations (`opId`, `expenseId`, `baseVersion`, mutation payload), last change-log cursor; functions: idempotency check, version check, pluggable conflict-resolution policy, shared domain validation, change-log append. |
+| **Result** | The local replica and the Sync Server agree on the latest committed head versions, and only unacknowledged operations remain in the outbox. |
+| **Preconditions** | 1. The client has network connectivity to the Sync Server.<br>2. The client holds an active group membership session and a local replica with zero or more pending outbox operations. |
+| **Postconditions** | **Success:** All acknowledged operations are removed from the local outbox, remote changes are merged into the local replica, affected expenses transition from *provisional* to *confirmed*, and derived balances reflect the latest server state.<br>**Conflict / partial failure:** Under *Manual Resolution*, conflicting operations are flagged as conflict records for `UC3`. Unacknowledged operations due to network drops remain in the outbox for idempotent retry. |
 
-## UML Use Case Diagram
-
-![UC2 Use Case Diagram](use-case-diagram-2.svg)
+> **Diagram reference:** See the system-wide UML Use Case Diagram in [`../models/use-case-diagram.md`](../models/use-case-diagram.md) ([PDF](../models/use-case-diagram.pdf)).
 
 ## Main Scenario
 
 | Step | Actor | Action |
 |---|---|---|
-| 1 | Connectivity / Sync Timer or Group Member | Triggers synchronization: the Timer detects restored connectivity or a periodic interval, or the Group Member starts a manual sync. |
-| 2 | SplitSync client | Reads the pending operations from the outbox in FIFO order per entity. |
-| 3 | SplitSync client | Sends a batch of operations (`opId`, `expenseId`, `baseVersion`, mutation) with its last change-log cursor to the Sync API. |
-| 4 | Sync Server | Checks for each operation that its `opId` has not been processed yet (idempotency) and that its `baseVersion` equals the current head version of `expenseId`. |
-| 5 | Sync Server | Validates the resulting expense with the shared domain core, increments the version, appends the change to the change log, and records the `opId` as processed. |
-| 6 | Sync Server | Returns acknowledgments for the committed `opId`s together with all remote changes since the client's cursor. |
-| 7 | SplitSync client | Deletes the acknowledged operations from the outbox, applies the remote changes, updates the cursor, and switches the provisional indicators to confirmed, all in one local transaction. |
+| 1 | Connectivity / Sync Timer or Group Member | Initiates synchronization automatically upon restored connectivity or periodic timer, or manually via the Group Member's sync action. |
+| 2 | SplitSync Client | Reads pending operations from the local outbox in FIFO order per entity. |
+| 3 | SplitSync Client | Sends the batch of operations (`opId`, `expenseId`, `baseVersion`, mutation) together with its last change-log cursor to the Sync API. |
+| 4 | Sync Server | For each operation, checks that `opId` has not already been processed (idempotency) and that `baseVersion` matches the current authoritative head version of `expenseId`. |
+| 5 | Sync Server | Validates the resulting expense via the shared domain core (`C1`–`C4`, `C8`), increments the entity version, appends the event to the change log, and records `opId` as processed in one PostgreSQL transaction. |
+| 6 | Sync Server | Returns acknowledgments for all committed `opId`s along with all remote changes since the client's cursor. |
+| 7 | SplitSync Client | In one atomic local transaction, deletes acknowledged operations from the outbox, applies remote changes, advances the change-log cursor, recalculates balances (`C5`, `C6`), and switches synced entries from *provisional* to *confirmed*. |
 
 ## Alternative Scenarios
 
 | # | Condition | Handling |
 |---|---|---|
-| 4a | The `opId` was already processed (the client resends it after a lost acknowledgment) | The Sync Server skips the mutation, so no duplicate booking occurs, and returns the original acknowledgment. The flow continues at Step 6. |
-| 4c | The `baseVersion` is outdated and the server runs the optional **Last-Write-Wins** policy (for experiments) | The Sync Server applies the latest timestamped valid state, logs the overwritten edit, and the flow continues at Step 6. |
+| 4a | `opId` was already processed (duplicate delivery after a lost acknowledgment) | The Sync Server skips re-applying the mutation so no duplicate booking occurs and returns the original acknowledgment. The flow continues at Step 6. |
+| 4b | `baseVersion` is outdated and the server is configured with the **Last-Write-Wins (LWW)** baseline policy (evaluation mode) | The Sync Server applies the latest valid state according to the LWW policy, logs the overwritten edit in the change log, and continues at Step 6. |
 
 ## Extensions / Exceptions
 
 | # | Condition | Handling |
 |---|---|---|
-| 4b | The `baseVersion` is outdated and the server runs the **Manual Resolution** policy (another member committed a newer version while this client was offline) | The Sync Server rejects the automatic commit and flags a conflict that holds both the current server version and the incoming operation. The client then offers UC3: Resolve Expense Conflict. |
-| 6a | The network drops before the client receives or saves the server response | The client keeps the unacknowledged operations in the outbox with provisional badges and retries in the next sync cycle (see 4a). |
+| 4c | `baseVersion` is outdated and the server runs the **Manual Resolution** policy (another member committed a newer version concurrently) | The Sync Server rejects automatic overwrite, preserves both the current server head version and the incoming conflicting operation, and returns a conflict record. The client flags the expense and extends to **`UC3` (Resolve Expense Conflict)**. |
+| 6a | The network connection drops before the client receives or persists the server response | The client keeps unacknowledged operations in the outbox with *provisional* badges and retries idempotently on the next sync cycle (handled via `4a`). |
 
 ## Quality Requirements
 
 | ID | Requirement |
 |---|---|
-| Q2.1 | Idempotency: 0 duplicate bookings, however often the same `opId` is delivered. |
-| Q2.2 | Durability: 0 outbox operations are lost on network failure or app restart before they are acknowledged. |
-| Q2.3 | Convergence: after a successful sync cycle, the client and the server hold the same head version for 100% of the synchronized expenses. |
-| Q2.4 | Performance: a batch of 100 operations completes within 5 seconds on a typical mobile connection. |
+| Q2.1 | Idempotency: 0 duplicate expense bookings regardless of how many times an `opId` is retried or duplicated (verified via Toxiproxy fault injection). |
+| Q2.2 | Durability: 0 queued outbox operations are lost on interrupted syncs, dropped acknowledgments, or app restarts before acknowledgment. |
+| Q2.3 | Convergence: after a conflict-free sync cycle, client and server hold identical head versions and derived balances for 100% of synchronized expenses. |
+| Q2.4 | Performance: syncing a batch of 100 operations completes within 5 seconds on a typical mobile connection. |
