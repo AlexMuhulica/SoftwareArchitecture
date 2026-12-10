@@ -7,15 +7,15 @@
 | **ID** | UC2 |
 | **Name** | Synchronize Offline Changes |
 | **Author** | Team New York (Alexander Muhulica, Yasin Tuezen, Rahul Bane, Malik Usman Arshad) |
-| **Version** | V 1.2 |
-| **Actor** | Primary: Group Member (`SH-04`, `SH-06`; inherited by Group Organizer `SH-05`)<br>Secondary: Connectivity / Sync Timer (`«actor»`, triggers sync automatically on reconnect or interval) |
+| **Version** | V 1.3 |
+| **Actor** | Primary: Group Member (`SH-04`, `SH-06`; inherited by Group Organizer `SH-05`)<br>Secondary: Connectivity / Sync Timer (`«actor»`, triggers synchronization automatically on reconnect or interval) |
 | **Related Goals & Constraints** | Goals: `G0`, `G2.2`, `G3`, `G6`, `T2.6`, `T2.7`, `T3.2`, `Q1`, `Q3`, `Q5`<br>Domain Constraints: `C1`–`C8` |
-| **Goal** | Transmit queued outbox operations to the Sync Server and pull remote changes so all group replicas converge without duplicate bookings or silent invariant violations. |
-| **Description** | The SplitSync client sends queued outbox operations in a batch to the Sync Server along with its last change-log cursor. The Sync Server deduplicates retried operations via `opId`, checks optimistic version preconditions (`baseVersion`), runs shared domain core validation, commits valid changes, and returns acknowledgments plus remote deltas. The client applies the response atomically and marks synchronized expenses as *confirmed*. |
-| **Input data / functions** | Outbox operations (`opId`, `expenseId`, `baseVersion`, mutation payload), last change-log cursor; functions: idempotency check, version check, pluggable conflict-resolution policy, shared domain validation, change-log append. |
-| **Result** | The local replica and the Sync Server agree on the latest committed head versions, and only unacknowledged operations remain in the outbox. |
-| **Preconditions** | 1. The client has network connectivity to the Sync Server.<br>2. The client holds an active group membership session and a local replica with zero or more pending outbox operations. |
-| **Postconditions** | **Success:** All acknowledged operations are removed from the local outbox, remote changes are merged into the local replica, affected expenses transition from *provisional* to *confirmed*, and derived balances reflect the latest server state.<br>**Conflict / partial failure:** Under *Manual Resolution*, conflicting operations are flagged as conflict records for `UC3`. Unacknowledged operations due to network drops remain in the outbox for idempotent retry. |
+| **Goal** | Share pending offline changes with the group and retrieve changes confirmed by other members so all devices converge without duplicate bookings or silent invariant violations. |
+| **Description** | SplitSync transmits pending changes recorded on the device in recorded order, prevents duplicate application of retried changes, checks for concurrent edits by other group members, validates domain invariants, and retrieves newly confirmed group changes. Once confirmed, local changes switch from *provisional* to *confirmed*. |
+| **Input data / functions** | Pending local expense changes, group synchronization state; functions: duplicate-submission detection, concurrent-edit detection, configured conflict-handling policy, domain validation (`C1`–`C4`, `C8`), remote change retrieval. |
+| **Result** | The device and shared group state agree on all confirmed non-conflicting expenses, and only unconfirmed changes remain pending on the device. |
+| **Preconditions** | 1. The device has network connectivity.<br>2. The Group Member holds an active group membership session and a local group copy with zero or more pending offline changes. |
+| **Postconditions** | **Success:** All confirmed pending changes are cleared from the pending queue, remote changes from other members are reflected locally, affected expenses transition from *provisional* to *confirmed*, and derived balances reflect the latest confirmed group state.<br>**Conflict / partial failure:** Under *Manual Resolution*, conflicting concurrent edits are preserved and flagged for `UC3`. Unconfirmed changes due to network drops remain pending and *provisional* for duplicate-free retry. |
 
 > **Diagram reference:** See the system-wide UML Use Case Diagram in [`../models/use-case-diagram.md`](../models/use-case-diagram.md) ([PDF](../models/use-case-diagram.pdf)).
 
@@ -23,33 +23,33 @@
 
 | Step | Actor | Action |
 |---|---|---|
-| 1 | Connectivity / Sync Timer or Group Member | Initiates synchronization automatically upon restored connectivity or periodic timer, or manually via the Group Member's sync action. |
-| 2 | SplitSync Client | Reads pending operations from the local outbox in FIFO order per entity. |
-| 3 | SplitSync Client | Sends the batch of operations (`opId`, `expenseId`, `baseVersion`, mutation) together with its last change-log cursor to the Sync API. |
-| 4 | Sync Server | For each operation, checks that `opId` has not already been processed (idempotency) and that `baseVersion` matches the current authoritative head version of `expenseId`. |
-| 5 | Sync Server | Validates the resulting expense via the shared domain core (`C1`–`C4`, `C8`), increments the entity version, appends the event to the change log, and records `opId` as processed in one PostgreSQL transaction. |
-| 6 | Sync Server | Returns acknowledgments for all committed `opId`s along with all remote changes since the client's cursor. |
-| 7 | SplitSync Client | In one atomic local transaction, deletes acknowledged operations from the outbox, applies remote changes, advances the change-log cursor, recalculates balances (`C5`, `C6`), and switches synced entries from *provisional* to *confirmed*. |
+| 1 | Connectivity / Sync Timer or Group Member | Initiates synchronization automatically upon restored connectivity or periodic interval, or manually via the Group Member's sync action. |
+| 2 | SplitSync | Collects all pending offline changes on the device in the order they were recorded for each expense. |
+| 3 | SplitSync | Transmits the pending changes and requests any newer confirmed changes made by other group members. |
+| 4 | SplitSync | Verifies for each incoming change that it has not already been applied (duplicate protection) and that no other member has confirmed a concurrent modification to the same expense in the meantime. |
+| 5 | SplitSync | Validates the resulting expense against all domain invariants (`C1`–`C4`, `C8`), confirms the change as the latest group state, and records it in the group's change history. |
+| 6 | SplitSync | Returns confirmations for all accepted changes together with all remote changes confirmed by other members since the device's last sync. |
+| 7 | SplitSync | Updates the device consistently: clears confirmed pending changes, applies remote changes, recalculates derived balances (`C5`, `C6`), and transitions confirmed expenses and balances from *provisional* to *confirmed*. |
 
 ## Alternative Scenarios
 
 | # | Condition | Handling |
 |---|---|---|
-| 4a | `opId` was already processed (duplicate delivery after a lost acknowledgment) | The Sync Server skips re-applying the mutation so no duplicate booking occurs and returns the original acknowledgment. The flow continues at Step 6. |
-| 4b | `baseVersion` is outdated and the server is configured with the **Last-Write-Wins (LWW)** baseline policy (evaluation mode) | The Sync Server applies the latest valid state according to the LWW policy, logs the overwritten edit in the change log, and continues at Step 6. |
+| 4a | An incoming change was already applied during an earlier attempt (e.g., retried after a lost confirmation) | SplitSync skips re-applying the change so no duplicate expense or double edit occurs and returns the original confirmation. The flow continues at Step 6. |
+| 4b | A concurrent modification is detected and the system is configured with an automatic overwrite baseline policy (evaluation mode) | SplitSync resolves the conflict automatically according to the configured baseline policy, logs the overwritten edit in the change history, and continues at Step 6. |
 
 ## Extensions / Exceptions
 
 | # | Condition | Handling |
 |---|---|---|
-| 4c | `baseVersion` is outdated and the server runs the **Manual Resolution** policy (another member committed a newer version concurrently) | The Sync Server rejects automatic overwrite, preserves both the current server head version and the incoming conflicting operation, and returns a conflict record. The client flags the expense and extends to **`UC3` (Resolve Expense Conflict)**. |
-| 6a | The network connection drops before the client receives or persists the server response | The client keeps unacknowledged operations in the outbox with *provisional* badges and retries idempotently on the next sync cycle (handled via `4a`). |
+| 4c | A concurrent modification is detected under the default **Manual Resolution** policy (another member confirmed a newer edit while this device was offline) | SplitSync rejects silent overwriting, preserves both the currently confirmed group version and the conflicting local edit, and flags the expense as *conflicted*. The flow extends to **`UC3` (Resolve Expense Conflict)**. |
+| 6a | Network connectivity drops before the device receives and stores the confirmation | SplitSync keeps unconfirmed changes pending on the device with *provisional* badges and retries safely in the next synchronization cycle (handled via `4a`). |
 
 ## Quality Requirements
 
 | ID | Requirement |
 |---|---|
-| Q2.1 | Idempotency: 0 duplicate expense bookings regardless of how many times an `opId` is retried or duplicated (verified via Toxiproxy fault injection). |
-| Q2.2 | Durability: 0 queued outbox operations are lost on interrupted syncs, dropped acknowledgments, or app restarts before acknowledgment. |
-| Q2.3 | Convergence: after a conflict-free sync cycle, client and server hold identical head versions and derived balances for 100% of synchronized expenses. |
-| Q2.4 | Performance: syncing a batch of 100 operations completes within 5 seconds on a typical mobile connection. |
+| Q2.1 | Duplicate prevention: 0 duplicate expense bookings regardless of how many times a change is retried or redelivered after lost confirmations. |
+| Q2.2 | Durability: 0 pending offline changes are lost on interrupted synchronization, dropped confirmations, or app restarts prior to confirmation. |
+| Q2.3 | Convergence: after a conflict-free synchronization cycle, 100% of synchronized expenses and derived balances match the confirmed group state. |
+| Q2.4 | Performance: synchronizing a batch of 100 changes completes within 5 seconds on a typical mobile connection. |
