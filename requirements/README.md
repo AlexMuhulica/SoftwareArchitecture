@@ -1,7 +1,7 @@
 # Requirements Specification and Domain Model: SplitSync
 
 **Team New York** · Software Architecture Lab, WS 2026/27, University of Stuttgart
-Alexandru Muhulica · Yasin Tüzen · Rahul Bane · Malik Usman Arshad
+Alexander Muhulica · Yasin Tüzen · Rahul Bane · Malik Usman Arshad
 
 SplitSync is an expense splitting app for flatmates and travel groups that keeps working with poor or no internet connection. This folder contains the requirements engineering deliverable for Exercise Sheet 2: who the stakeholders are, what the system must do, how well it must do it, and how all of this is traced back to goals and use cases. Following the feedback on our PIBA, the requirements describe needs, not design decisions; architecture decisions follow in the next deliverable.
 
