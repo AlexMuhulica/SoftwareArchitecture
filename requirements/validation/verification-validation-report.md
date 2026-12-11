@@ -47,7 +47,7 @@ This report documents Task 9 of Exercise Sheet 2. **Verification** checks whethe
 
 | ID | Issue | Recommendation |
 |---|---|---|
-| I1 | Stakeholder table (`SH-01`, `SH-02`, `CF-02`) and sources (`RS-09`–`RS-12`) still name technologies and mechanisms (React, IndexedDB, outbox, LWW, operation IDs) | Keep as *context* of the planned stack, but treat them as candidate solutions to be decided in the architecture phase, not as requirements |
+| I1 | Stakeholder table (`SH-01`, `SH-02`, `SH-08`, `CF-01`, `CF-02`, `CF-04`) and sources (`RS-03`, `RS-05`, `RS-09`–`RS-12`) still name technologies and mechanisms (React, IndexedDB, PostgreSQL, outbox, LWW, operation IDs) | Keep as *context* of the planned stack, but treat them as candidate solutions to be decided in the architecture phase, not as requirements |
 | I2 | NFR operating contexts name test tools (Playwright, Toxiproxy, Docker Compose) | Acceptable as a description of the test environment; can be replaced by equivalent tools |
 
 ## 4. Check of AI-Assisted Content
