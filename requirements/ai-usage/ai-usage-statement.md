@@ -15,7 +15,7 @@ As allowed and encouraged by the course (Exercise Sheet 1, Task 1), Team New Yor
 | 2 Stakeholders, 3 Sources | Yes, for brainstorming | Helps find candidates we might miss; the team decides which ones are relevant. |
 | 4 Domain model, 5 Goal model | Yes, for drafting and review | Speeds up drafting; correctness of notation and content is checked against the lecture and the PIBA. |
 | 6 Use cases, 7 Functional, 8 Non-functional requirements | Yes, for drafting and wording | Helps with consistent IEEE 830 phrasing; content is derived from our goals and use cases. |
-| 9 Verification and validation | Limited | Validation with real people cannot be replaced by AI. |
+| 9 Verification and validation | Limited, for checks only | Validation with real people cannot be replaced by AI. |
 | 10 Traceability, 11 Packaging | Yes, for consistency checks | Cross-checking identifiers across many files is tedious and error-prone by hand. |
 
 ## Tools and models used
@@ -29,7 +29,7 @@ As allowed and encouraged by the course (Exercise Sheet 1, Task 1), Team New Yor
 | 2 Stakeholders | *(to be completed)* | *(to be completed)* | *(to be completed)* | *(to be completed)* |
 | 6 Use cases, 7 Functional requirements | *(to be completed)* | *(to be completed)* | *(to be completed)* | *(to be completed)* |
 | 8 Non-functional requirements | *(to be completed)* | *(to be completed)* | *(to be completed)* | *(to be completed)* |
-| 9 Verification and validation | *(to be completed)* | *(to be completed)* | *(to be completed)* | *(to be completed)* |
+| 9 Verification and validation | Claude (Anthropic, Claude Opus 5.5) | Running consistency, scope and wording checks across all artifacts; drafting the report | Every finding checked in the files; facts from AI-assisted drafting checked against the standards and WebKit documentation; validation status of end users kept as an assumption, not invented | Malik Usman Arshad |
 | 11 Consolidated PDF | *(to be completed)* | *(to be completed)* | *(to be completed)* | *(to be completed)* |
 
 *Rows marked "to be completed" are filled in by the team member responsible for that task before submission.*
