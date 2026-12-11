@@ -20,7 +20,7 @@ This report documents Task 9 of Exercise Sheet 2. **Verification** checks whethe
 
 | # | Criterion | Check | Method | Result |
 |---|---|---|---|---|
-| V1 | Consistency | Every ID referenced anywhere (`SH`, `CF`, `RS`, `C`, `G`/`T`/`Q`, `UC`, `FR`, `NFR`) is defined in its source artifact | Script over all Markdown files | 0 undefined IDs in the specification files. Only `T2.2` (removed goal model task) still appears, inside the range `T2.1`–`T2.5` of `FR-05`/`FR-06` (I3) |
+| V1 | Consistency | Every ID referenced anywhere (`SH`, `CF`, `RS`, `C`, `G`/`T`/`Q`, `UC`, `FR`, `NFR`) is defined in its source artifact | Script over all Markdown files | 0 undefined IDs across all specification files (dangling `T2.2` ranges resolved in R-f) |
 | V2 | Completeness | Every goal, task, quality goal and use case is covered by at least one requirement, and every requirement traces back to at least one goal, use case or stakeholder | Traceability matrix, Section 6 | Complete. `FR-24` (optional), `FR-30`, `NFR-13`, `NFR-14` trace to the evaluation plan (`SH-02`) rather than a use case; this is intended |
 | V3 | Consistency | Terms in requirements match the domain model glossary (`Group`, `Membership`, `Expense`, `Share`, `Settlement`, `/balance`, *provisional*) | Manual review against the glossary | Consistent. Role renamed to *Group Organizer* everywhere (PR #1) |
 | V4 | Correctness | Domain rules in requirements match the domain model constraints | Manual comparison of `FR-08`–`FR-10`, `FR-25` with `C1`–`C10` | Consistent; worked example in `FR-09` (€10.00 / 3 = €3.34 + €3.33 + €3.33) satisfies `C1`/`C2` |
@@ -41,15 +41,14 @@ This report documents Task 9 of Exercise Sheet 2. **Verification** checks whethe
 | R-c | Inconsistent role names (*Admin* vs *Organizer*) | Review of PR #1 | *Group Organizer* used throughout |
 | R-d | Invalid iStar dependency from a refined goal | Notation review (V8) | Dependency moved to task `T1.2` |
 | R-e | Stakeholder IDs in model drafts did not match the team's stakeholder table | Cross-check V1 | Remapped to `SH-04`–`SH-06` |
+| R-f | Minor cross-artifact drifts: `T2.1`–`T2.5`/`T2.7` ranges implied the removed `T2.2`, `NFR-12` listed unrelated `FR-30`, `FR-21` omitted stakeholder IDs, and the traceability coverage check listed all NFRs as lacking a quality-goal origin | Cross-check V1 & Task 10 review | Updated ranges to `T2.1`, `T2.3`–`T2.5`/`T2.7`, removed `FR-30` from `NFR-12`, added `SH-04, SH-05` to `FR-21`, and fixed the coverage table to `NFR-13, NFR-14` |
 
 ### Still open (minor, do not change the meaning of any requirement)
 
 | ID | Issue | Recommendation |
 |---|---|---|
 | I1 | Stakeholder table (`SH-01`, `SH-02`, `CF-02`) and sources (`RS-09`–`RS-12`) still name technologies and mechanisms (React, IndexedDB, outbox, LWW, operation IDs) | Keep as *context* of the planned stack, but treat them as candidate solutions to be decided in the architecture phase, not as requirements |
-| I2 | `NFR-12` cites `FR-30` in its traceability, although `FR-30` (evaluation metrics) is unrelated to data minimisation | Remove the reference in a later revision |
-| I3 | `FR-05`/`FR-06` trace to the range `T2.1`–`T2.5`, which includes the removed `T2.2` | Change to `T2.1`, `T2.3`–`T2.5` |
-| I4 | NFR operating contexts name test tools (Playwright, Toxiproxy, Docker Compose) | Acceptable as a description of the test environment; can be replaced by equivalent tools |
+| I2 | NFR operating contexts name test tools (Playwright, Toxiproxy, Docker Compose) | Acceptable as a description of the test environment; can be replaced by equivalent tools |
 
 ## 4. Check of AI-Assisted Content
 

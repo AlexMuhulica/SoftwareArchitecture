@@ -9,7 +9,7 @@
 | **Author** | Team New York (Alexander Muhulica, Yasin Tuezen, Rahul Bane, Malik Usman Arshad) |
 | **Version** | V 1.3 |
 | **Actor** | Primary: Group Member (`SH-04`, `SH-06`; inherited by Group Organizer `SH-05`) |
-| **Related Goals & Constraints** | Goals: `G2`, `G2.1`, `G2.2`, `G3`, `G5`, `T2.1`–`T2.7`, `T3.2`, `Q1`, `Q3`, `Q5`<br>Domain Constraints: `C1`, `C2`, `C3`, `C4`, `C5`, `C6`, `C8` |
+| **Related Goals & Constraints** | Goals: `G2`, `G2.1`, `G2.2`, `G3`, `G5`, `T2.1`, `T2.3`–`T2.7`, `T3.2`, `Q1`, `Q3`, `Q5`<br>Domain Constraints: `C1`, `C2`, `C3`, `C4`, `C5`, `C6`, `C8` |
 | **Goal** | Modify the details, amount, payer, or shares of an existing expense, online or offline, while guaranteeing domain invariants and clear sync-state visibility. |
 | **Description** | The Group Member selects an existing expense and updates its description, amount, split method, or member shares. SplitSync validates the change against domain invariants (`UC5`), persists it reliably on the device for synchronization together with a change record, and displays updated balances as *provisional* until the change is confirmed for the group. |
 | **Input data / functions** | Expense (`description`, `amount` in the group's single `currency`, `date`, payer `Membership`, `splitMethod` ∈ {`EQUAL`, `PERCENTAGE`, `EXACT_AMOUNTS`}, member `Share`s), current status indicator; functions: `UC5` Validate Expense & Shares, persistent offline save, `ExpenseChange` recording, derived balance recalculation (`C5`). |

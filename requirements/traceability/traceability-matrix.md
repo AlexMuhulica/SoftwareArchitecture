@@ -6,8 +6,6 @@ This matrix links the **goals**, **use cases**, **functional requirements (FR)**
 
 **Scope:** as defined in the PIBA (`RS-03`), real payments, bank links and multi-currency support are out of scope. All requirements describe *what* the system must do and *how well*, not *how* it is built; architecture decisions follow in a later deliverable.
 
-**Status of inputs:** the NFR columns use `non-functional.md` from Task 8 (pull request #4), which must be merged before submission so that the links resolve.
-
 **How to read:** forward traceability (goal → use case → FR → NFR) shows that every goal is realized; backward traceability (requirement → origin) shows that every requirement is justified.
 
 ---
@@ -91,7 +89,7 @@ NFRs without a quality-goal origin: NFR-13, NFR-14 (see section 6).
 | **FR-18** | Detect concurrent edits | Essential | G6 | — | UC2, UC3 | — | SH-01, SH-05 | NFR-06 |
 | **FR-19** | Preserve both versions on conflict | Essential | G6, T6.1 | Q1 | UC2, UC3 | — | RS-03, SH-04, SH-05 | NFR-06 |
 | **FR-20** | Side-by-side conflict view | Conditional | G5, G6, T5.1, T6.1 | — | UC3 | — | SH-04, SH-05 | NFR-08, NFR-09 |
-| **FR-21** | Resolve a conflict | Essential | G6, T6.1 | Q1, Q2 | UC3, UC5 | C1, C2, C3, C4, C8 | — | NFR-01, NFR-08 |
+| **FR-21** | Resolve a conflict | Essential | G6, T6.1 | Q1, Q2 | UC3, UC5 | C1, C2, C3, C4, C8 | SH-04, SH-05 | NFR-01, NFR-08 |
 | **FR-22** | Handle a newer change during resolution | Conditional | G6 | Q1 | UC3 | — | SH-04, SH-05 | — |
 | **FR-23** | Configurable conflict-handling policies | Conditional | G6 | — | UC2 | — | RS-02, RS-03, SH-01, SH-02 | NFR-05, NFR-13 |
 | **FR-24** | Optional automatic merge | Optional | G6 | Q1, Q2 | — | C1, C2, C3, C4, C8 | RS-02, RS-03, SH-01, SH-02 | NFR-13 |
@@ -136,7 +134,7 @@ NFRs without a quality-goal origin: NFR-13, NFR-14 (see section 6).
 | Every NFR constrains at least one FR | Yes |
 | FRs without a goal-model origin | FR-30 |
 | FRs without a use case | FR-24 |
-| NFRs without a quality-goal origin | NFR-01, NFR-02, NFR-03, NFR-04, NFR-05, NFR-06, NFR-07, NFR-08, NFR-09, NFR-10, NFR-11, NFR-12, NFR-13, NFR-14, NFR-15 |
+| NFRs without a quality-goal origin | NFR-13, NFR-14 |
 
 **Assessment of the gaps:**
 
@@ -157,9 +155,10 @@ NFRs without a quality-goal origin: NFR-13, NFR-14 (see section 6).
 | R4 | Use cases | The use cases named the role *Group Admin*, while the stakeholder table and the models used *Group Organizer*. | Unified to *Group Organizer* everywhere. |
 | R5 | Goal model | The first committed diagram was hard to read (36 elements, 20 contribution links, IDs in every label). | Labels shortened and only the 12 contributions that show real trade-offs kept; IDs remain in the text for traceability. |
 | R6 | Use case model | The use case diagram required by Task 6 was missing. | Added (`use-case-diagram.md` with PDF and TikZ source). |
+| R7 | Stakeholders | Initial stakeholder list included *App Store / Play Store* (inconsistent with PWA scope) and *System Infrastructure* (a component rather than a human/organizational stakeholder). | Removed *App Store / Play Store* (moved to out-of-scope) and renamed to *Infrastructure Providers* (`SH-08`). |
+| R8 | FRs | First FR draft classified too many secondary/CRUD items as *Essential* for a 2-week prototype. | Re-ranked priorities to 16 *Essential* (core offline, validation, sync, conflict, and balance logic), 13 *Conditional*, and 1 *Optional* (`FR-24`). |
+| R9 | FRs, NFRs, Use cases, Traceability | Minor cross-artifact drifts remained: `FR-05`/`FR-06`/`UC1`/`UC4` used ranges including the removed task `T2.2`, `NFR-12` listed unrelated `FR-30`, `FR-21` omitted stakeholder IDs, and Section 6 listed all NFRs as lacking a quality-goal origin. | Updated ranges to `T2.1`, `T2.3`–`T2.5` (and `T2.3`–`T2.7`), removed `FR-30` from `NFR-12`, added `SH-04, SH-05` to `FR-21`, and corrected Section 6 to `NFR-13, NFR-14`. |
 
 ### Remaining minor inconsistencies
 
-- `NFR-12` lists `FR-30` (evaluation metrics) next to `FR-29`; only `FR-29` (view and delete own data) is relevant, so this matrix ignores the `FR-30` link.
-- `FR-05` and `FR-06` cite the range `T2.1`–`T2.5`; since the currency task was removed, `T2.2` no longer exists, so the range means `T2.1`, `T2.3`–`T2.5`.
 - The stakeholder table and the requirements sources still name some technologies (e.g. Toxiproxy in `CF-04`, `RS-09`–`RS-12`). They describe evaluation tooling and context rather than system design, but they could be phrased more neutrally in a later revision.
